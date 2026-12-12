@@ -1,26 +1,43 @@
+# humanstxt.org/
+# The humans responsible & technology colophon
                  _         _              _      _
                 | |    ___| | _______   _(_) ___(_)_   _ ___
                 | |   / _ \ |/ / _ \ \ / / |/ __| | | | / __|
                 | |__|  __/   <  __/\ V /| | (__| | |_| \__ \
                 |_____\___|_|\_\___| \_/ |_|\___|_|\__,_|___/
 
-                         lekevicius.com · v8
+--------------------------------------------------------------------------------
+            THE PERSONAL WEBSITE OF JONAS LEKEVICIUS ~ Version 7
+--------------------------------------------------------------------------------
 
-Written, designed and built by Jonas Lekevicius in Vilnius, Lithuania.
-Email me at my first name at this domain.
+Written, designed, developed and published by Jonas Lekevicius
+Email: my first name at this domain
+Twitter: @lekevicius
+Location: Vilnius, Lithuania
 
-The site
-  Astro builds static pages from Strapi and a small archive of Markdown.
-  Bun renders the Markdown in the CMS. The background runs in WebGL.
-  Amarna, Inter, Bitcount Prop Single and IBM Plex Mono are served locally.
-  Analytics by Plausible. Newsletter by Buttondown.
+--------------------------------------------------------------------------------
 
-More
-  https://lekevicius.com/colophon
-  https://lekevicius.com/feed.xml
-  https://lekevicius.com/feed.json
-  https://github.com/lekevicius/lekevicius.com
+Copyright © 2005-2022 Jonas Lekevicius
 
-Copyright © Jonas Lekevicius since 2005.
-Content licensed under https://creativecommons.org/licenses/by-nc-nd/3.0/
-The design and code remain under copyright.
+The content of the website is licensed under the Creative Commons BY-NC-ND 
+license: http://creativecommons.org/licenses/by-nc-nd/3.0/
+
+The design and code are copyrighted. The source is made available:
+https://github.com/lekevicius/lekevicius.com
+
+--------------------------------------------------------------------------------
+
+TECHNOLOGY STACK
+
+Built with Gatsby, a React + GraphQL static site generator.
+Additional packages:
+- MDX - for infusing Markdown with React components
+- Tailwind CSS - for adding utility classes
+- Tippy.js - for great tooltips
+
+Coded with Visual Studio Code.
+Designed in Figma.
+
+The site uses Google Analytics for analytics.
+
+--------------------------------------------------------------------------------

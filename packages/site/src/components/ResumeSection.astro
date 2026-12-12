@@ -1,15 +1,12 @@
 ---
 import resumeData from "../content/resume";
 import { markdownToHtml } from "../lib/markdown";
-import silentLogo from "../assets/images/silent.svg?raw";
 
 const logos = import.meta.glob<string>("../assets/resume/*.svg", {
   query: "?raw",
   import: "default",
   eager: true,
 });
-const logoFor = (id: string) =>
-  id === "silent" ? silentLogo : logos[`../assets/resume/${id}.svg`];
 interface Props {
   section: keyof typeof resumeData;
 }
@@ -22,7 +19,7 @@ const { section } = Astro.props;
       <li class="md:grid grid-cols-subgrid col-span-12 mb-4">
         <figure
           class="[&_svg]:max-w-full h-18 p-1 col-span-2 flex justify-start md:justify-center mt-3 md:border-r-text/15 md:border-r"
-          set:html={logoFor(item.logo)}
+          set:html={logos[`../assets/resume/${item.logo}.svg`]}
         />
         <div class="col-span-10 px-4 py-3">
           {"link" in item && item.link ? (

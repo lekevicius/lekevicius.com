@@ -17,7 +17,7 @@
   "themeColor": "#333333",
   "tileColor": "#333333",
   "appleTitle": "Lekevicius",
-  "feedTitle": "Jonas Lekevicius — Writing",
+  "feedTitle": "Articles",
   "generator": "Astro (github.com/lekevicius/lekevicius.com)",
   "analytics": {
     "provider": "plausible",

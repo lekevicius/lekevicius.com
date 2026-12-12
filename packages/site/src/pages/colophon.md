@@ -1,23 +1,21 @@
 ---
 layout: ../layouts/MarkdownPage.astro
 title: Colophon
-description: How I made the eighth version of this site.
+description: How this site is made.
 ---
 
-## Two places to write
+### Code and Content
 
-For new posts I use a self-hosted copy of [Strapi](https://strapi.io/). The [old journal](/journal) lives in the repository as a handful of Markdown files. You can still follow a link from 2015 all the way to [a very short post about Japanese web design](/journal/2015/02/19/japan-design-trends/).
+- Website is generated with [Astro framework](https://astro.build/). Astro is quite fantastic in its simplicity: it generates static files with plenty of convenience, but without much magic. I am quite happy to have migrated away from GraphQL-complexities of [Gatsby](https://www.gatsbyjs.com/).
+- Code is [open-sourced on GitHub](https://github.com/lekevicius/lekevicius.com); note that the design is copyrighted and should not be used as a template for your own website.
+- Content is managed from a self-hosted [Strapi](https://strapi.io/) instance.
+- Hosted on [Netlify](https://www.netlify.com/). Strapi is configured to trigger a rebuild webhook any time content is published or updated.
+- Media is hosted on [Hetzner's S3-compatible object storage](https://www.hetzner.com/storage/object-storage/).
 
-[Astro](https://astro.build/) turns both sources into static pages. I use [Bun](https://bun.com/docs/runtime/markdown) to render the Markdown from Strapi. The same renderer makes the articles you get in [RSS](/feed.xml) and [JSON Feed](/feed.json). You can read the whole thing in your feed reader.
+### Design
 
-## Type and colour
+- Typeset in Inter, the best "default" font.
+- Background features a shader based on the one found on Stripe website.
+- Designed in Figma. Not suprising in the slightest.
 
-I drew the layouts in Figma. The text you’re reading is set in Amarna, with Inter for headings, Bitcount Prop Single for the little section labels and IBM Plex Mono for code. The font files come from this site.
-
-The colour behind the page is a WebGL shader with a layer of grain. It started with a gradient I liked on Stripe’s website.
-
-## Elsewhere
-
-[Plausible](https://plausible.io/) counts visits. [Buttondown](https://buttondown.com/lekevicius) handles the newsletter.
-
-You can [read the source on GitHub](https://github.com/lekevicius/lekevicius.com). The writing is available under [CC BY-NC-ND 3.0](https://creativecommons.org/licenses/by-nc-nd/3.0/). I reserve the rights to the code and design.
+I have also documented [the gear I use every day](/gear/).

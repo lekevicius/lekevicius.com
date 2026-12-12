@@ -1,26 +1,17 @@
 const data = {
   work: [
     {
-      logo: "silent",
-      link: "https://silent.app/",
-      place: "Silent",
-      role: "Co-Founder",
-      time: "2025 - Present",
-      description:
-        "I work on product design and engineering for Silent, an end-to-end encrypted messaging app for teams.",
-      achievements: [],
-    },
-    {
       logo: "orb-land",
       link: "https://orb.land/",
       place: "Orb Land",
       role: "Co-Founder",
-      time: "2023 - 2024",
+      time: "2023 - Present",
       description:
-        "Eric Wall and I built Orb Land, a way to buy and sell the right to ask someone a question. I worked on the smart contracts, the interface and the art direction for the WebGL Orbs.",
+        "In early 2023 I helped build Eric Wall's Orb, with the intention of growing the early expirement to a platform. Orb Land is this platform, designed to give tradable access to leading experts, and monetized with a unique Harberger tax model. We tend not to define specific roles, and I am building all parts of Orb Land, from smart contract protocol to the user interface.",
       achievements: [
         "Multiple versions of the Orb Land protocol, open-sourced",
-        "Built the frontend in React and Next.js",
+        "Frotend, currently implemented in React and Next.js",
+        "Art direction for WebGL Orbs",
       ],
     },
     {
@@ -30,11 +21,11 @@ const data = {
       role: "Co-Founder, Head of Product",
       time: "2022 - 2023",
       description:
-        "I joined CUBE3 in 2022 to help design a product that protects smart contracts. I worked with the engineering team to turn its research into a product developers could use.",
+        "I joined Cube3 in mid-2022 as the Head of Product. While I was following crypto research since 2016 and helped many crypto projects as a contractor, I have never worked on a blockchain project full-time. Working on Cube3 allowed me to focus on this new frontier and deepen my product thinking and crypto research skills.",
       achievements: [
         "Helped define the product structure, from technical definitions to user experience",
-        "Co-inventor on US patent 11902435B1",
-        "Designed the UI for administrative interfaces",
+        "Authored company’s first patent",
+        "Designed the UI for adminisrative interfaces",
       ],
     },
     {
@@ -55,7 +46,7 @@ const data = {
       description:
         "From early 2019, I was looking to find a good balance between product design contracting and building my own projects. During these years I selectively took on some of the most interesting contracting opportunities and helped build new products. Some of the most interesting projects include:",
       achievements: [
-        "Teachers Lead Tech, a teacher education platform",
+        "Teachers Lead Tech, a teachers eduction platform",
         "Millo, a portable blender with a minimal hardware design",
         "Oxygen, a telehealth platform",
       ],
@@ -67,7 +58,7 @@ const data = {
       role: "Co-Founder, Designer",
       time: "2017 - 2018",
       description:
-        "I designed the web and mobile apps, brand and advertising for Tipi, a team communication tool built around discussions. I also conducted over 30 user interviews.",
+        "I helped Tipi define an alternative team communication platform, focused on meaningful disucssions and focused attention management. At Tipi I designed both the product side (web, mobile apps) and brand / communication side (from the brand itself to ads). In addition to that, I conducted over 30 user interviews to help identify most promising product development directions.",
       achievements: [],
     },
     {
@@ -77,7 +68,7 @@ const data = {
       role: "Head of Product Design",
       time: "2015 - 2018",
       description:
-        "When Treatwell acquired Lemon Labs in 2015, I joined as Head of Product Design. I led design for the consumer marketplace and Connect, the software salons used to run their businesses. I also worked on the 2016 rebrand and helped establish both product design systems.",
+        "With Treatwell having acquired Lemon Labs in 2015, I joined the team as the Head of Product Design, and over 3.5 years led the product design behind all Treatwell products: health and beauty services Marketplace, and the salon management software Connect. Both sides of the business were available as web apps and native mobile apps. I have also contributed to Treatwell rebrand in 2016, and helped establish design systems for both Marketplace and Connect.",
       achievements: [],
     },
     {
@@ -85,9 +76,9 @@ const data = {
       link: "http://lemonlabs.co/",
       place: "Lemon Labs",
       role: "Co-Founder, Lead Designer",
-      time: "2011 - 2015 (Acquired by Treatwell)",
+      time: "2012 - 2015 (Acquired by Treatwell)",
       description:
-        "I joined the founding team at Lemon Labs in late 2011 and led design at the studio until Treatwell acquired it. Over four years I designed more than ten mobile apps for clients.",
+        "In late 2011 I have met the wonderful Lemon Labs team that would grow into the most prominent app design and development agency in Lithuania. Apps were booming, and I joined the team as the lead designer. Over 4 years I have designed over 10 apps for our clients, with many winning multiple awards. I have also enjoyed the freedom to experiment with new ideas, build internal apps and products, and just have fun with friends and technologies. Lemon Labs were acquired by Treatwell in 2015.",
       achievements: [
         "Worked on first versions of Vinted, Trafi, Memorado apps",
         "Built fun internal projects: Mr. Word game, Coffee Button, interactive Christmas greetings",
@@ -130,11 +121,11 @@ const data = {
       role: "Freelance Web Designer and Developer",
       time: "2004 - 2011",
       description:
-        "I started building sites while I was still at school. Most of my client work was in WordPress. In my spare time I made Flash games and sold or licensed several of them.",
+        "During my middle school, high school and early study years I was available as a freelance web designer and developer. Over these years I have built many websites, most with WordPress. I also experimented a lot with Flash and created many small games. Some of these games were sold or licensed.",
       achievements: [
         "Designed and developed 100+ websites, some for clients, some as my own ideas",
         "Created 20+ Flash games and online experiments, mostly as my own ideas",
-        "Designed a couple of print magazines: “Che Guevara” and “Pašvaistė”",
+        "Designed a couple of print magazines: “Che Guevara”, Pašvaistė”",
         "Developed WordPress plugins and various PHP tools",
       ],
     },
@@ -163,7 +154,7 @@ const data = {
       role: "AP, Multimedia Design and Communication",
       time: "2009 - 2011",
       description:
-        "Moved to Denmark to study for an Academy Profession degree. Living abroad was a much more impactful lesson than the courses.",
+        "Moved to Denmark to study for a Academy Profession degree. Living abroad was a much more impactful lesson than the courses.",
       achievements: [
         "2009 Multimedia Days Speaker",
         "2010 Multimedia Days Speaker",
@@ -176,7 +167,7 @@ const data = {
       role: "High School",
       time: "2004 - 2009",
       description:
-        "I spent much of high school organising events and helping run the students’ parliament.",
+        "At the time, second best high school in the country. I enjoyed both the people and the quality of education, so I participated fully in school’s life.",
       achievements: [
         "Established “art days”, a week-long celebration that is continued to this day",
         "Member of School Parliament",
