@@ -1,24 +1,14 @@
 ---
-import { readFileSync } from "fs";
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import ResumeSection from "../components/ResumeSection.astro";
 
 import clientsData from "../content/clients";
-const clientsLogos = import.meta.glob("../assets/clients/*.svg");
-const clientsLogoObject: Record<string, string> = {};
-for (const logoKey of Object.keys(clientsLogos)) {
-  const logo = await clientsLogos[logoKey]();
-  const logoId = logoKey.match(/\/([a-zA-Z0-9-]+)\.?([a-zA-Z0-9-_]*)\.svg/);
-  if (logoId && logoId[1]) {
-    clientsLogoObject[logoId[1]] = readFileSync(
-      `./src/assets/clients/${logoId[1]}.svg`,
-      "utf-8",
-    );
-  } else {
-    console.error(logo);
-  }
-}
+const clientsLogos = import.meta.glob<string>("../assets/clients/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 
 const title = "Resume";
 const description = "Work experience and education, so far.";
@@ -27,8 +17,7 @@ const description = "Work experience and education, so far.";
 <Layout title={title} description={description}>
   <PageHeading title={title} description={description}>
     <p class="mt-8">
-      This page is my "formal" resume. If you want to read a more personal take
-      on my journey so far, I have a <a href="/profile">profile page</a>.
+      For the longer story, see <a href="/profile">my profile</a>.
     </p>
   </PageHeading>
 
@@ -40,9 +29,8 @@ const description = "Work experience and education, so far.";
     </div>
     <div class="side-title-content">
       <p class="span-all">
-        I have been doing client work of all kinds — websites, apps, branding,
-        games, magazines, videos — for over 15 years. Here are a couple of
-        clients that I had the pleasure to work with.
+        A selection of clients I’ve worked with on websites, apps, games,
+        hardware and visual identities.
       </p>
       <ul class="grid grid-cols-2 md:grid-cols-4 span-all px-4 py-3 gap-4 client-list">
         {clientsData.clients.map((client) => (
@@ -53,7 +41,7 @@ const description = "Work experience and education, so far.";
               data-tooltip-title={client.name}
               aria-label={`${client.name}: ${client.contribution}`}
               tabindex="0"
-              set:html={clientsLogoObject[client.logo]}
+              set:html={clientsLogos[`../assets/clients/${client.logo}.svg`]}
             />
           </li>
         ))}
@@ -72,10 +60,9 @@ const description = "Work experience and education, so far.";
     </div>
     <div class="side-title-content">
       <p class="span-all">
-        I have started by building websites with HTML tables in 2004, and soon
-        after discovered Flash. After some years of working as a developer, I
-        have focused on UX/UI design and for about 10 years worked as a product
-        designer. In 2022, I have shifted my focus towards blockchain projects.
+        I started making websites in 2004. I’ve worked as a developer, a game
+        designer and a product designer. These days I split my time between
+        design and engineering at Silent.
       </p>
     </div>
   </section>
@@ -90,9 +77,8 @@ const description = "Work experience and education, so far.";
     </div>
     <div class="side-title-content">
       <p class="span-all">
-        I was always interested in both scientific and artistic aspects of
-        computers. Computer science / programming side seemed a lot easier to
-        learn on my own, so I have focused all my education on arts.
+        I found it easier to teach myself programming than drawing, so I went to
+        art school.
       </p>
     </div>
   </section>

@@ -1,50 +1,31 @@
 ---
-import { readFileSync } from "fs";
 import resumeData from "../content/resume";
 import { markdownToHtml } from "../lib/markdown";
+import silentLogo from "../assets/images/silent.svg?raw";
 
-const resumeLogos = import.meta.glob("../assets/resume/*.svg");
-const resumeLogoObject: Record<string, string> = {};
-for (const logoKey of Object.keys(resumeLogos)) {
-  const logo = await resumeLogos[logoKey]();
-  const logoId = logoKey.match(/\/([a-zA-Z0-9-]+)\.?([a-zA-Z0-9-_]*)\.svg/);
-  if (logoId && logoId[1]) {
-    resumeLogoObject[logoId[1]] = readFileSync(
-      `./src/assets/resume/${logoId[1]}.svg`,
-      "utf-8",
-    );
-  } else {
-    console.error(logo);
-  }
+const logos = import.meta.glob<string>("../assets/resume/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const logoFor = (id: string) =>
+  id === "silent" ? silentLogo : logos[`../assets/resume/${id}.svg`];
+interface Props {
+  section: keyof typeof resumeData;
 }
-
 const { section } = Astro.props;
 ---
 
-<!-- .side-title-section {
-  @apply md:grid grid-cols-subgrid col-span-12;
-
-  .side-title-title {
-    @apply col-span-2 px-4 py-3;
-  }
-  .side-title-content {
-    @apply md:grid grid-cols-subgrid col-span-10;
-  }
-
-  .side-title-footer {
-    @apply flex gap-x-6 col-span-10 px-4 py-3;
-  }
-} -->
 <ul class="md:grid grid-cols-subgrid col-span-12">
-  {resumeData[section as keyof typeof resumeData].map((item: any) => {
+  {resumeData[section].map((item) => {
     return (
       <li class="md:grid grid-cols-subgrid col-span-12 mb-4">
         <figure
-          class="h-18 p-1 col-span-2 flex justify-start md:justify-center mt-3 md:border-r-text/15 md:border-r"
-          set:html={resumeLogoObject[item.logo]}
+          class="[&_svg]:max-w-full h-18 p-1 col-span-2 flex justify-start md:justify-center mt-3 md:border-r-text/15 md:border-r"
+          set:html={logoFor(item.logo)}
         />
         <div class="col-span-10 px-4 py-3">
-          {item.link ? (
+          {"link" in item && item.link ? (
             <a href={item.link}>
               <h4 class="font-bold underline underline-offset-2">
                 {item.place}

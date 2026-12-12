@@ -89,7 +89,7 @@ const footerContactLinks: FooterContactGroup[] = [
         id: "buttondown",
         label: "Newsletter",
         tooltip: "Subscribe to newsletter",
-        href: "https://buttondown.email/lekevicius",
+        href: "https://buttondown.com/lekevicius",
         icon: "buttondown",
       },
       {

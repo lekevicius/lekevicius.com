@@ -7,54 +7,54 @@ type FeaturedExperience = {
 
 const featuredExperience: FeaturedExperience[] = [
   {
-    period: "2025 - now",
+    period: "2025 – now",
     role: "Co-founder",
     company: "Silent",
     description:
-      "Building the safest place to talk about work that secures Europe: an end-to-end encrypted communications app.",
+      "I work on product design and engineering for [Silent](https://silent.app/), an encrypted messaging app for teams.",
   },
   {
-    period: "2023 - 2024",
+    period: "2023 – 2024",
     role: "Co-founder",
     company: "Orb Land",
     description:
-      "Together with Eric Wall we built the first Harberger tax limited access to the leading thinkers in crypto and AI.\n\n“Oh wow this orb.land thing is actually really cool” — [Vitalik Buterin](https://farcaster.xyz/vitalik.eth/0xf119c177), founder of Ethereum",
+      "Eric Wall and I built [Orb Land](/orb-land), a way to trade the right to ask someone a question. We used a Harberger tax to keep that right up for sale.",
   },
   {
-    period: "2022",
+    period: "2022 – 2023",
     role: "Head of Product",
-    company: "Cube3 AI",
+    company: "CUBE3",
     description:
-      "Helped define a novel way to protect blockchain smart contracts against hacks.\n\nWe were granted US patent [US11902435B1](https://patents.google.com/patent/US11902435B1), my first.",
+      "I helped design a system to protect smart contracts. The work led to [my first patent](https://patents.google.com/patent/US11902435B1).",
   },
   {
-    period: "2019 - 2022",
+    period: "2019 – 2021",
     description:
-      "Contracting years. Helped dozens of companies launch their digital products. Also worked on a multi-year project by European Defence Agency.",
+      "I worked independently on products including a portable blender, a telehealth service and a platform for teachers.",
   },
   {
-    period: "2015 - 2019",
+    period: "2015 – 2018",
     role: "Head of Product Design",
     company: "Treatwell",
     description:
-      "After Treatwell acquired Lemon Labs I led the product design team, across multiple products and 10 markets, including the largest rebrand in the company history.",
+      "I led the team designing the marketplace and the software salons used to manage bookings across ten markets.",
   },
   {
     period: "2015",
     description:
-      "Released a tiny game called [∞ Loop](/loop). It became my most successful project to date, played by over 50 million people.",
+      "I released [∞ Loop](/loop), a puzzle game that has since been played by over 50 million people.",
   },
   {
-    period: "2011 - 2015",
+    period: "2011 – 2015",
     role: "Head of Design",
     company: "Lemon Labs",
     description:
-      "Co-founded and led the design in the coolest app design studio around. We built apps for companies that grew to $1B+, and were featured in Apple commercials 3 times.",
+      "I co-founded an app studio in Vilnius. We worked on early versions of Vinted, Trafi and Memorado. Treatwell acquired the studio in 2015.",
   },
   {
-    period: "pre-2011",
+    period: "Before 2011",
     description:
-      "After school I studied Multimedia Design in Aarhus Business Academy, Denmark, and Graphic Design in Vilnius Art Academy. I’ve built countless side-projects and apps.",
+      "I made websites and Flash games, then studied multimedia design at Business Academy Aarhus in Denmark.",
   },
 ];
 
