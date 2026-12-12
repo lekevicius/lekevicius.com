@@ -1,0 +1,245 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import {
+  collections,
+  topics,
+  hardware,
+  type Topic,
+  type Item,
+} from "./collections";
+import "./study.css";
+
+export function getStaticPaths() {
+  return topics.flatMap((topic) =>
+    collections[topic].variants.map((_, i) => ({
+      params: { topic, variant: String(i + 1) },
+    })),
+  );
+}
+const topic = Astro.params.topic as Topic;
+const variant = Number(Astro.params.variant);
+const study = collections[topic];
+const items = study.groups.flatMap((group) =>
+  group.items.map((item) => ({ ...item, group: group.title })),
+);
+const masonry = topic === "gear" && variant === 2;
+const split = variant === 3;
+const filters =
+  topic === "gear"
+    ? ["Hardware", "Software"]
+    : study.groups.map((g) => g.title);
+const category = (item: (typeof items)[number]) =>
+  topic === "gear"
+    ? hardware.has(item.id)
+      ? "Hardware"
+      : "Software"
+    : item.group;
+const action = { people: "Follow", media: "More about", gear: "View" }[topic];
+const imageStyle = (item: Item) =>
+  topic === "gear"
+    ? hardware.has(item.id)
+      ? `hardware product-${item.id}`
+      : "software"
+    : topic === "media"
+      ? "cover"
+      : "portrait";
+const link = (key: string, num: number) => `/gallery/${key}/${num}`;
+---
+
+<Layout title={study.title} description={study.description} bodyClass="study">
+  <nav aria-label="Gallery studies" class="study-nav">
+    <span class="section-title">Studies</span>
+    <div class="study-tabs">
+      <div>
+        {topics.map((key) => (
+          <a
+            href={link(key, variant)}
+            aria-current={key === topic ? "location" : undefined}
+          >
+            {collections[key].title}
+          </a>
+        ))}
+      </div>
+      <div>
+        {study.variants.map((name, i) => (
+          <a
+            href={link(topic, i + 1)}
+            aria-current={i + 1 === variant ? "page" : undefined}
+          >
+            {name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+  <PageHeading
+    title={study.title}
+    description={study.description}
+    sideLabel={`0${variant} / 03`}
+  >
+    <p class="study-warning">
+      <em>
+        Design preview · italic notes and extra selections are placeholders.
+      </em>
+    </p>
+  </PageHeading>
+  <div class:list={["study-body", topic, `variation-${variant}`]} data-study>
+    {variant !== 1 && (
+      <div class="side-title-section filters">
+        <div class="side-title-title">
+          <h2>Filter</h2>
+        </div>
+        <div class="side-title-content">
+          <div class="choices" role="group" aria-label="Filter by category">
+            {["All", ...filters].map((name, i) => (
+              <button type="button" data-filter={name} aria-pressed={i === 0}>
+                {name}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    )}
+    {split ? (
+      <section class="study-focus">
+        <div class="focus-detail" aria-live="polite">
+          {items.map((item, i) => (
+            <article data-detail={item.id} hidden={i !== 0}>
+              <a
+                class:list={["art", imageStyle(item)]}
+                href={item.href}
+                aria-label={item.title}
+              >
+                <img src={item.src} alt="" decoding="async" />
+              </a>
+              <h2>{item.title}</h2>
+              <p class="byline">{item.credit}</p>
+              <p class:list={["note", { italic: !item.original }]}>
+                {item.note}
+              </p>
+              <a href={item.href} class="arrow-link">
+                {action} {item.title}
+              </a>
+            </article>
+          ))}
+        </div>
+        <div
+          class="chooser"
+          role="group"
+          aria-label={`Choose from ${study.title}`}
+        >
+          {items.map((item, i) => (
+            <button
+              type="button"
+              data-pick={item.id}
+              data-category={category(item)}
+              aria-label={item.title}
+              title={item.title}
+              aria-pressed={i === 0}
+            >
+              <span class:list={["art", imageStyle(item)]}>
+                <img src={item.src} alt="" decoding="async" />
+              </span>
+              {topic !== "media" && <span>{item.title}</span>}
+            </button>
+          ))}
+        </div>
+      </section>
+    ) : masonry ? (
+      <div class="masonry">
+        {items.map((item) => (
+          <a
+            class="block-link stone"
+            data-category={category(item)}
+            href={item.href}
+          >
+            <span class:list={["art", imageStyle(item)]}>
+              <img src={item.src} alt="" decoding="async" />
+            </span>
+            <h2>{item.title}</h2>
+            <p class="byline">{item.credit}</p>
+            <p class:list={["note", { italic: !item.original }]}>{item.note}</p>
+          </a>
+        ))}
+      </div>
+    ) : (
+      study.groups.map((group) => (
+        <div class="study-group" data-group>
+          <hr />
+          <section class="side-title-section">
+            <div class="side-title-title">
+              <h2>{group.title}</h2>
+            </div>
+            <div class="side-title-content">
+              <ul class="study-grid">
+                {group.items.map((item) => (
+                  <li data-category={group.title}>
+                    <a class="block-link study-card" href={item.href}>
+                      <span class:list={["art", imageStyle(item)]}>
+                        <img src={item.src} alt="" decoding="async" />
+                      </span>
+                      <div class="copy">
+                        <h3>{item.title}</h3>
+                        <p class="byline">{item.credit}</p>
+                        <p class:list={["note", { italic: !item.original }]}>
+                          {item.note}
+                        </p>
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </div>
+      ))
+    )}
+  </div>
+  <hr />
+</Layout>
+<script>
+  function setupStudy() {
+    const root = document.querySelector<HTMLElement>("[data-study]");
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = "true";
+    const all = (selector: string) =>
+      Array.from(root.querySelectorAll<HTMLElement>(selector));
+    const select = (choice: HTMLElement) => {
+      for (const button of all("[data-pick]"))
+        button.setAttribute("aria-pressed", String(choice === button));
+      for (const article of all("[data-detail]"))
+        article.hidden = article.dataset.detail !== choice.dataset.pick;
+    };
+    root.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const picked = event.target.closest<HTMLElement>("[data-pick]");
+      if (picked) {
+        select(picked);
+        const detail = root.querySelector(".focus-detail");
+        if (detail && detail.getBoundingClientRect().top < 0)
+          detail.scrollIntoView({ block: "start" });
+        return;
+      }
+      const filter = event.target.closest<HTMLElement>("[data-filter]");
+      if (!filter) return;
+      for (const button of all("[data-filter]"))
+        button.setAttribute("aria-pressed", String(button === filter));
+      const value = filter.dataset.filter;
+      for (const tile of all("[data-category]"))
+        tile.hidden = value !== "All" && value !== tile.dataset.category;
+      for (const group of all("[data-group]"))
+        group.hidden = !group.querySelector("[data-category]:not([hidden])");
+      const first = root.querySelector<HTMLElement>(
+        "[data-pick]:not([hidden])",
+      );
+      if (
+        first &&
+        !root.querySelector('[data-pick][aria-pressed="true"]:not([hidden])')
+      )
+        select(first);
+    });
+  }
+  setupStudy();
+  document.addEventListener("astro:page-load", setupStudy);
+</script>

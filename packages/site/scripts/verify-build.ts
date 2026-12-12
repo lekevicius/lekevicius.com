@@ -56,6 +56,8 @@ for (const [i, item] of json.items.entries()) {
 read("journal/index.html");
 assert(!existsSync("dist/drafts/index.html"));
 assert(!existsSync("dist/og/drafts.png"));
+assert(!existsSync("dist/gallery"));
+assert(!read("sitemap-0.xml").includes("/gallery/"));
 assert(!read("sitemap-0.xml").includes("/drafts/"));
 assert(
   read("journal/2015/02/19/japan-design-trends/index.html").includes(

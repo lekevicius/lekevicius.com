@@ -45,6 +45,22 @@ const ogS3Integration = publishImages
     })
   : undefined;
 
+// Keep design comparisons out of the site, feeds and production asset graph.
+/** @type {import("astro").AstroIntegration} */
+const galleryStudies = {
+  name: "gallery-studies",
+  hooks: {
+    "astro:config:setup"({ command, injectRoute }) {
+      if (command === "dev") {
+        injectRoute({
+          pattern: "/gallery/[topic]/[variant]",
+          entrypoint: "./src/gallery/Study.astro",
+        });
+      }
+    },
+  },
+};
+
 // https://astro.build/config
 export default defineConfig({
   site: siteUrl,
@@ -53,6 +69,14 @@ export default defineConfig({
   },
   image: {
     domains: [...imageDomains],
+    // Strapi returns path-style URLs for larger, multipart uploads.
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "nbg1.your-objectstorage.com",
+        pathname: "/lekevicius/**",
+      },
+    ],
   },
-  integrations: [sitemap(), ogS3Integration].filter(Boolean),
+  integrations: [sitemap(), galleryStudies, ogS3Integration].filter(Boolean),
 });
