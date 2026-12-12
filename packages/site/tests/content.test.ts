@@ -1,3 +1,4 @@
+import { rejects } from "node:assert/strict";
 import { expect, test } from "bun:test";
 import { collectPages } from "../src/lib/pagination";
 import { markdownToHtml } from "../src/lib/markdown";
@@ -118,11 +119,11 @@ test("pagination precedes sorting and feed truncation", async () => {
 
 test("partial or duplicate CMS pages do not silently replace the archive", async () => {
   for (const pageCount of [1, 2]) {
-    await expect(
+    await rejects(
       collectPages(async (page) => ({
         data: [{ documentId: "same" }],
         meta: { pagination: { page, pageCount, total: 2 } },
       })),
-    ).rejects.toThrow();
+    );
   }
 });

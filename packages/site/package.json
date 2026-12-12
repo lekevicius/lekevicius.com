@@ -42,6 +42,7 @@
   "devDependencies": {
     "@types/hast": "^3.0.5",
     "fast-xml-parser": "^5.12.1",
+    "fast-xml-validator": "^1.4.4",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "oxlint": "^1.97.0",

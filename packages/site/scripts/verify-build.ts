@@ -1,12 +1,13 @@
+import { SyntaxValidator } from "fast-xml-validator";
 import assert from "node:assert/strict";
-import { XMLParser, XMLValidator } from "fast-xml-parser";
+import { XMLParser } from "fast-xml-parser";
 import { fromHtml } from "hast-util-from-html";
 import { visit } from "unist-util-visit";
 import { existsSync, readFileSync } from "node:fs";
 
 const read = (file: string) => readFileSync("dist/" + file, "utf8");
 const xml = read("feed.xml");
-assert.equal(XMLValidator.validate(xml), true);
+assert.equal(SyntaxValidator.validate(xml), true);
 assert.equal(xml, read("feed-articles.xml"));
 assert.equal(read("feed.json"), read("feed/json/index.json"));
 const json = JSON.parse(read("feed.json"));
