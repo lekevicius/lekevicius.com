@@ -8,15 +8,8 @@ import type {
   TalkEntry,
   VideoEntry,
 } from "../lib/strapiTypes";
-import {
-  getContentCollection,
-  isDevContentEnabled,
-  isDevEntry,
-} from "../lib/content";
-
-// import RSSIcon from '../assets/services/rss.svg'
-// import siteData from '../../metadata.json'
-
+import { getContentCollection, isDevContentEnabled } from "../lib/content";
+import featuredProjectIDs from "../content/featuredProjects";
 import { markdownToHtml } from "../lib/markdown";
 import featuredExperience from "../content/featuredExperience.ts";
 import NewsletterSection from "../components/NewsletterSection.astro";
@@ -31,23 +24,13 @@ const allArticles = ((await getContentCollection("articles")) as ArticleEntry[])
       new Date(a.data.createdAt).getTime(),
   )
   .slice(0, 5);
-const allProjects = ((await getContentCollection("projects")) as ProjectEntry[])
-  .sort(
-    (a, b) =>
-      new Date(b.data.releasedAt ?? 0).getTime() -
-      new Date(a.data.releasedAt ?? 0).getTime(),
-  )
-  .slice(0, 8);
-const featuredProjectIDs = (await import("../content/featuredProjects"))
-  .default;
-const configuredFeaturedProjects = featuredProjectIDs
+const allProjects = await getContentCollection("projects");
+const featured = isDevContentEnabled
+  ? ["nicer-qr", "loop", "postcards", "amora"]
+  : featuredProjectIDs;
+const featuredProjects = featured
   .map((id) => allProjects.find((project) => project.data.slug === id))
   .filter((project): project is ProjectEntry => project !== undefined);
-const devFeaturedProjects = allProjects.filter(isDevEntry).slice(0, 4);
-const featuredProjects =
-  isDevContentEnabled && devFeaturedProjects.length > 0
-    ? devFeaturedProjects
-    : configuredFeaturedProjects;
 const allTalks = ((await getContentCollection("talks")) as TalkEntry[])
   .sort(
     (a, b) =>
@@ -83,13 +66,16 @@ const hasMoments = (await getContentCollection("moments")).length > 0;
         {featuredProjects.map((item) => (
           <li class="link-grid-item">
             <a href={`/${item.data.slug}`}>
-              {item.data.image?.formats?.thumbnail && (
+              {item.data.image && (
                 <div class="link-grid-item-image">
                   <StrapiImage
                     width={156}
                     height={156}
                     loading="eager"
-                    src={item.data.image.formats.thumbnail.url}
+                    src={
+                      item.data.image.formats?.thumbnail?.url ??
+                      item.data.image.url
+                    }
                     alt={item.data.title ?? ""}
                   />
                 </div>
@@ -178,13 +164,16 @@ const hasMoments = (await getContentCollection("moments")).length > 0;
                       {formatDate(video.data.releasedAt ?? "")}
                     </div>
                     <div class="entry-grid-content-subgrid">
-                      {video.data.image?.formats?.small && (
+                      {video.data.image && (
                         <div class="media-thumbnail">
                           <StrapiImage
                             width={500}
                             height={281}
                             loading="eager"
-                            src={video.data.image.formats.small.url}
+                            src={
+                              video.data.image.formats?.small?.url ??
+                              video.data.image.url
+                            }
                             alt={video.data.title ?? ""}
                           />
                         </div>
@@ -241,13 +230,16 @@ const hasMoments = (await getContentCollection("moments")).length > 0;
                       {formatDate(talk.data.presentedAt ?? "")}
                     </div>
                     <div class="entry-grid-content-subgrid">
-                      {talk.data.image?.formats?.small && (
+                      {talk.data.image && (
                         <div class="media-thumbnail">
                           <StrapiImage
                             width={500}
                             height={281}
                             loading="lazy"
-                            src={talk.data.image.formats.small.url}
+                            src={
+                              talk.data.image.formats?.small?.url ??
+                              talk.data.image.url
+                            }
                             alt={talk.data.title ?? ""}
                           />
                         </div>

@@ -577,6 +577,11 @@ button:focus-visible {
     max-width: 65ch;
   }
 
+  /* Grid items don't collapse adjacent paragraph margins. */
+  .rich-text-content > p + p {
+    @apply md:mt-0;
+  }
+
   .rich-text-content > table {
     @apply md:col-start-1 md:col-span-12 md:mx-4 md:w-auto;
     max-width: none;

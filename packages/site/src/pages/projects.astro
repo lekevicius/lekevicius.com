@@ -42,13 +42,16 @@ const description = "Apps, tools, and creative works.";
         {activeProjects.map((item) => (
           <li class="link-grid-item">
             <a href={`/${item.data.slug}`}>
-              {item.data.image?.formats?.thumbnail && (
+              {item.data.image && (
                 <div class="link-grid-item-image">
                   <StrapiImage
                     width={156}
                     height={156}
-                    loading="eager"
-                    src={item.data.image.formats.thumbnail.url}
+                    loading="lazy"
+                    src={
+                      item.data.image.formats?.thumbnail?.url ??
+                      item.data.image.url
+                    }
                     alt={item.data.title ?? ""}
                   />
                 </div>
@@ -81,13 +84,16 @@ const description = "Apps, tools, and creative works.";
         {inactiveProjects.map((item) => (
           <li class="link-grid-item">
             <a href={`/${item.data.slug}`}>
-              {item.data.image?.formats?.thumbnail && (
+              {item.data.image && (
                 <div class="link-grid-item-image">
                   <StrapiImage
                     width={156}
                     height={156}
-                    loading="eager"
-                    src={item.data.image.formats.thumbnail.url}
+                    loading="lazy"
+                    src={
+                      item.data.image.formats?.thumbnail?.url ??
+                      item.data.image.url
+                    }
                     alt={item.data.title ?? ""}
                   />
                 </div>

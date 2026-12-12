@@ -29,13 +29,16 @@ const description = "Video content, recordings, and more.";
                   {formatDate(video.data.releasedAt ?? "")}
                 </div>
                 <div class="entry-grid-content-subgrid">
-                  {video.data.image?.formats?.small && (
+                  {video.data.image && (
                     <div class="media-thumbnail">
                       <StrapiImage
                         width={500}
                         height={281}
                         loading="eager"
-                        src={video.data.image.formats.small.url}
+                        src={
+                          video.data.image.formats?.small?.url ??
+                          video.data.image.url
+                        }
                         alt={video.data.title ?? ""}
                       />
                     </div>

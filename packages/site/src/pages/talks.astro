@@ -29,13 +29,16 @@ const description = "Conference presentations and keynotes.";
                   {formatDate(talk.data.presentedAt ?? "")}
                 </div>
                 <div class="entry-grid-content-subgrid">
-                  {talk.data.image?.formats?.small && (
+                  {talk.data.image && (
                     <div class="media-thumbnail">
                       <StrapiImage
                         width={500}
                         height={281}
                         loading="eager"
-                        src={talk.data.image.formats.small.url}
+                        src={
+                          talk.data.image.formats?.small?.url ??
+                          talk.data.image.url
+                        }
                         alt={talk.data.title ?? ""}
                       />
                     </div>
