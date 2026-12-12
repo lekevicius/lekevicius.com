@@ -13,14 +13,20 @@ const { title, description, image } = Astro.props;
 
 let pageTitle = title ? `${title} - ${siteData.title}` : siteData.title;
 const siteUrl = (Astro.site ?? new URL(siteData.siteUrl)).toString();
-const robots = import.meta.env.PUBLIC_ROBOTS || "index, follow";
+const robots = import.meta.env.DEV
+  ? "noindex, nofollow"
+  : import.meta.env.PUBLIC_ROBOTS || "index, follow";
 const pageDescription = description
   ? description.replace(/<[^>]+>/g, "").trim()
   : siteData.description;
 const toAbsoluteUrl = (url: string) =>
-  /^https?:\/\//i.test(url) ? url : new URL(url, siteUrl).toString();
+  /^https?:\/\//i.test(url)
+    ? url
+    : new URL(url, import.meta.env.DEV ? Astro.url.origin : siteUrl).toString();
 
 const getOgBaseUrl = (): string => {
+  if (import.meta.env.DEV) return Astro.url.origin;
+  if (import.meta.env.OG_PUBLISH !== "true") return siteUrl.replace(/\/+$/, "");
   const explicit =
     import.meta.env.OG_IMAGE_BASE_URL ||
     import.meta.env.PUBLIC_OG_IMAGE_BASE_URL;

@@ -4,7 +4,7 @@ import siteData from "../content/metadata.json";
 const analytics = siteData.analytics;
 ---
 
-{analytics?.scriptSrc && analytics?.dataDomain && (
+{import.meta.env.PROD && analytics?.scriptSrc && analytics?.dataDomain && (
   <script
     is:inline
     defer

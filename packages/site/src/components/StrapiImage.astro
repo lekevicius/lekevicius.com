@@ -12,7 +12,8 @@ interface Props {
 }
 
 const { src, alt, width, height, loading, class: className } = Astro.props;
-const normalizedSrc = getStrapiMediaUrl(src) ?? src;
+const normalizedSrc =
+  typeof src === "string" ? (getStrapiMediaUrl(src) ?? src) : src;
 ---
 
 {typeof normalizedSrc !== "string" ? (

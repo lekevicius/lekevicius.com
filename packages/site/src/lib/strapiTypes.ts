@@ -8,14 +8,14 @@ export type StrapiMediaSource = string | ImageMetadata;
 
 export const getStrapiMediaUrl = (
   source: StrapiMediaSource | null | undefined,
+  assetBaseUrl = import.meta.env.PUBLIC_STRAPI_ASSET_BASE_URL ||
+    import.meta.env.STRAPI_URL,
 ) => {
-  const value = typeof source === "string" ? source : source?.src;
-  if (!value || /^(?:https?:)?\/\//i.test(value) || !value.startsWith("/")) {
-    return value;
-  }
-
-  const assetBaseUrl =
-    import.meta.env.PUBLIC_STRAPI_ASSET_BASE_URL || import.meta.env.STRAPI_URL;
+  // An Astro import is already served by this site, even when its src
+  // starts with a slash. Only CMS strings belong to the media origin.
+  if (typeof source !== "string") return source?.src;
+  const value = source;
+  if (!value.startsWith("/") || value.startsWith("//")) return value;
   if (!assetBaseUrl) return value;
 
   try {

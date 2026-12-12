@@ -20,6 +20,7 @@ for (const value of [env.PUBLIC_STRAPI_ASSET_BASE_URL, env.STRAPI_URL]) {
 }
 
 const ogS3Integration =
+  env.OG_PUBLISH === "true" &&
   env.OG_BUCKET &&
   env.S3_ENDPOINT &&
   env.S3_ACCESS_KEY_ID &&
@@ -31,7 +32,7 @@ const ogS3Integration =
         accessKeyId: env.S3_ACCESS_KEY_ID,
         secretAccessKey: env.S3_SECRET_ACCESS_KEY,
         prefix: "og/",
-        skipIfSameSize: true,
+        skipIfSameSize: false,
         deleteLocal: true,
       })
     : undefined;

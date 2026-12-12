@@ -71,9 +71,10 @@ invalidation plan (for example cache tags purged by a protected Strapi webhook).
    `src/content.config.ts`. The loader also requires read access to Strapi's
    content-type metadata endpoint. Never put the token in a `PUBLIC_*` variable.
 
-   Do not add the optional `OG_BUCKET`/`S3_*` variables unless Open Graph images
-   should continue to be uploaded to the old S3-compatible bucket. With those
-   variables absent, OG images are deployed as Worker static assets.
+   Builds keep Open Graph images local by default, even with bucket credentials
+   configured. To publish generated images to object storage, explicitly set
+   `OG_PUBLISH=true`, `OG_BUCKET`, the `S3_*` variables and `OG_IMAGE_BASE_URL`.
+   Use `bun run verify:site` from the root to test without uploads.
 
 5. Enable **Build cache** in the same Build settings. Bun's download cache will
    be reused between builds.
