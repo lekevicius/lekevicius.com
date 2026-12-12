@@ -23,6 +23,10 @@ assert.equal(
   new URL("/feed.xml", json.home_page_url).href,
 );
 assert.equal(channel.title, json.title);
+assert.equal(json.feed_url, new URL("/feed.json", json.home_page_url).href);
+for (const url of [json.icon, json.favicon, json.authors[0].avatar]) {
+  assert(existsSync("dist" + new URL(url).pathname), url);
+}
 assert.equal(items.length, json.items.length);
 const ids = new Set<string>();
 let previous = Infinity;
@@ -50,6 +54,9 @@ for (const [i, item] of json.items.entries()) {
 }
 
 read("journal/index.html");
+assert(!existsSync("dist/drafts/index.html"));
+assert(!existsSync("dist/og/drafts.png"));
+assert(!read("sitemap-0.xml").includes("/drafts/"));
 assert(
   read("journal/2015/02/19/japan-design-trends/index.html").includes(
     "Web Design in Japan",
@@ -60,10 +67,27 @@ for (const page of new Bun.Glob("**/*.html").scanSync("dist")) {
   const html = read(page);
   count++;
   assert(
-    !/src\/assets\/dev-content|data-local-draft|\/drafts\//.test(html),
+    !/src\/assets\/dev-content|data-local-draft|href="\/drafts\/?"/.test(html),
     page,
   );
+  const feeds = new Set<string>();
   visit(fromHtml(html), "element", ({ tagName, properties }) => {
+    if (tagName === "meta" && properties.property === "og:image") {
+      const url = new URL(String(properties.content));
+      if (url.origin === new URL(json.home_page_url).origin) {
+        assert(
+          existsSync("dist" + url.pathname),
+          `${page} missing ${url.pathname}`,
+        );
+      }
+    }
+    if (
+      tagName === "link" &&
+      Array.isArray(properties.rel) &&
+      properties.rel.includes("alternate")
+    ) {
+      feeds.add(String(properties.href));
+    }
     const path =
       tagName === "a"
         ? properties.href
@@ -83,6 +107,10 @@ for (const page of new Bun.Glob("**/*.html").scanSync("dist")) {
       `${page} links to missing ${path}`,
     );
   });
+  assert(
+    feeds.has(json.feed_url) && feeds.has(channel["atom:link"]["@_href"]),
+    page,
+  );
 }
 console.log(
   `Checked ${count} HTML files and ${items.length} matching items in both feed formats and aliases.`,

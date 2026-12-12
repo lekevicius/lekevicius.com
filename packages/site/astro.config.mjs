@@ -19,23 +19,31 @@ for (const value of [env.PUBLIC_STRAPI_ASSET_BASE_URL, env.STRAPI_URL]) {
   }
 }
 
-const ogS3Integration =
-  env.OG_PUBLISH === "true" &&
-  env.OG_BUCKET &&
-  env.S3_ENDPOINT &&
-  env.S3_ACCESS_KEY_ID &&
-  env.S3_SECRET_ACCESS_KEY
-    ? ogToS3Bun({
-        bucket: env.OG_BUCKET,
-        endpoint: env.S3_ENDPOINT,
-        region: env.S3_REGION ?? "us-east-1",
-        accessKeyId: env.S3_ACCESS_KEY_ID,
-        secretAccessKey: env.S3_SECRET_ACCESS_KEY,
-        prefix: "og/",
-        skipIfSameSize: false,
-        deleteLocal: true,
-      })
-    : undefined;
+// Never switch the HTML to remote URLs unless this build can publish them.
+const publishImages = env.OG_PUBLISH === "true";
+if (publishImages) {
+  const missing = [
+    "OG_BUCKET",
+    "S3_ENDPOINT",
+    "S3_ACCESS_KEY_ID",
+    "S3_SECRET_ACCESS_KEY",
+  ].filter((key) => !env[key]?.trim());
+  if (missing.length) {
+    throw new Error(`OG_PUBLISH requires ${missing.join(", ")}`);
+  }
+}
+const ogS3Integration = publishImages
+  ? ogToS3Bun({
+      bucket: env.OG_BUCKET,
+      endpoint: env.S3_ENDPOINT,
+      region: env.S3_REGION ?? "us-east-1",
+      accessKeyId: env.S3_ACCESS_KEY_ID,
+      secretAccessKey: env.S3_SECRET_ACCESS_KEY,
+      prefix: "og/",
+      skipIfSameSize: false,
+      deleteLocal: true,
+    })
+  : undefined;
 
 // https://astro.build/config
 export default defineConfig({
