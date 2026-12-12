@@ -6,4 +6,7 @@ node_modules/
 !.env.example
 
 coverage/
+/output/playwright/
 *.log
+/output/launch-drafts/
+/output/launch-drafts.zip

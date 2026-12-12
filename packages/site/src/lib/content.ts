@@ -14,9 +14,11 @@ function key({ data }: CollectionEntryMap[ContentCollectionName]) {
 export async function getContentCollection<C extends ContentCollectionName>(
   collection: C,
 ): Promise<CollectionEntryMap[C][]> {
-  const strapiEntries = (await getCollection(
-    collection as never,
-  )) as unknown as CollectionEntryMap[C][];
+  const strapiEntries = import.meta.env.STRAPI_URL
+    ? ((await getCollection(
+        collection as never,
+      )) as unknown as CollectionEntryMap[C][])
+    : [];
   if (!isDevContentEnabled) return strapiEntries;
 
   const { devContent } = await import("../content/devContent");
