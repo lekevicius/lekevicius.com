@@ -1,0 +1,30 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import { journal } from "../../lib/journal";
+const title = "Journal";
+const description = "Notes and links from the old site, 2015–2018.";
+---
+
+<Layout title={title} description={description}>
+  <PageHeading title={title} description={description}>
+    <a class="inline-block-link mt-4" href="/writing">
+      Recent writing
+    </a>
+  </PageHeading>
+  <ul class="entry-grid">
+    {journal.map(({ path, title, date }) => (
+      <li class="entry-grid-item">
+        <a href={`/journal/${path}/`}>
+          <time class="entry-grid-side-title" datetime={date}>
+            {date}
+          </time>
+          <div class="entry-grid-content">
+            <h3 class="item-title">{title}</h3>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <hr />
+</Layout>

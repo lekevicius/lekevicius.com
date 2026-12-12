@@ -11,7 +11,9 @@
     "build:site": "bun run --cwd packages/site build",
     "build:admin": "pnpm --dir packages/admin run build",
     "lint": "bun run --cwd packages/site lint",
-    "format:check": "bun run --cwd packages/site format:check"
+    "format:check": "bun run --cwd packages/site format:check",
+    "test": "bun run --cwd packages/site test",
+    "verify:site": "bun run --cwd packages/site verify"
   },
   "engines": {
     "node": ">=22.23.4 <25",

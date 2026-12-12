@@ -129,7 +129,7 @@ const hasMoments = (await getContentCollection("moments")).length > 0;
         <div class="stacked-title-content">
           <ul class="entry-grid articles-grid">
             {allArticles.map((article, index) => {
-              const year = new Date(article.data.createdAt).getFullYear();
+              const year = new Date(article.data.createdAt).getUTCFullYear();
               return (
                 <li class="entry-grid-item articles-grid-item">
                   <a href={`/${year}/${article.data.slug}`}>

@@ -17,12 +17,24 @@ const description = "Articles, essays, and thoughts.";
 ---
 
 <Layout title={title} description={description}>
-  <PageHeading title={title} description={description} />
+  <PageHeading title={title} description={description}>
+    <nav aria-label="Subscribe" class="mt-4 flex gap-4">
+      <a class="inline-block-link" href="/feed.xml" data-astro-reload>
+        RSS
+      </a>
+      <a class="inline-block-link" href="/feed.json" data-astro-reload>
+        JSON Feed
+      </a>
+      <a class="inline-block-link" href="/journal">
+        Journal archive
+      </a>
+    </nav>
+  </PageHeading>
   <section class="stacked-title-section">
     <div class="stacked-title-content">
       <ul class="entry-grid articles-grid">
         {allArticles.map((article) => {
-          const year = new Date(article.data.createdAt).getFullYear();
+          const year = new Date(article.data.createdAt).getUTCFullYear();
           return (
             <li class="entry-grid-item articles-grid-item">
               <a href={`/${year}/${article.data.slug}`}>

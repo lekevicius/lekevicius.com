@@ -1,0 +1,88 @@
+import assert from "node:assert/strict";
+import { XMLParser, XMLValidator } from "fast-xml-parser";
+import { fromHtml } from "hast-util-from-html";
+import { visit } from "unist-util-visit";
+import { existsSync, readFileSync } from "node:fs";
+
+const read = (file: string) => readFileSync("dist/" + file, "utf8");
+const xml = read("feed.xml");
+assert.equal(XMLValidator.validate(xml), true);
+assert.equal(xml, read("feed-articles.xml"));
+assert.equal(read("feed.json"), read("feed/json/index.json"));
+const json = JSON.parse(read("feed.json"));
+const { channel } = new XMLParser({
+  ignoreAttributes: false,
+  parseTagValue: false,
+  isArray: (_, path) => path === "rss.channel.item",
+}).parse(xml).rss;
+const items = channel.item ?? [];
+assert.equal(json.version, "https://jsonfeed.org/version/1.1");
+assert.equal(
+  channel["atom:link"]["@_href"],
+  new URL("/feed.xml", json.home_page_url).href,
+);
+assert.equal(channel.title, json.title);
+assert.equal(items.length, json.items.length);
+const ids = new Set<string>();
+let previous = Infinity;
+for (const [i, item] of json.items.entries()) {
+  assert(!ids.has(item.id));
+  ids.add(item.id);
+  assert.equal(items[i].guid["#text"], item.id);
+  assert.equal(items[i].link, item.url);
+  assert.equal(items[i]["content:encoded"], item.content_html);
+  assert(item.content_html || item.content_text);
+  const published = Date.parse(item.date_published);
+  assert(published <= previous && Date.parse(item.date_modified) >= published);
+  previous = published;
+  assert(existsSync(`dist${new URL(item.url).pathname}/index.html`), item.url);
+  visit(
+    fromHtml(item.content_html ?? "", { fragment: true }),
+    "element",
+    ({ properties }) => {
+      for (const url of [properties.href, properties.src]) {
+        if (typeof url === "string")
+          assert.match(url, /^(https?:\/\/|mailto:)/);
+      }
+    },
+  );
+}
+
+read("journal/index.html");
+assert(
+  read("journal/2015/02/19/japan-design-trends/index.html").includes(
+    "Web Design in Japan",
+  ),
+);
+let count = 0;
+for (const page of new Bun.Glob("**/*.html").scanSync("dist")) {
+  const html = read(page);
+  count++;
+  assert(
+    !/src\/assets\/dev-content|data-local-draft|\/drafts\//.test(html),
+    page,
+  );
+  visit(fromHtml(html), "element", ({ tagName, properties }) => {
+    const path =
+      tagName === "a"
+        ? properties.href
+        : tagName === "img"
+          ? properties.src
+          : undefined;
+    if (
+      typeof path !== "string" ||
+      !path.startsWith("/") ||
+      path.startsWith("//")
+    )
+      return;
+    const dest =
+      "dist" + decodeURIComponent(new URL(path, json.home_page_url).pathname);
+    assert(
+      existsSync(dest) || existsSync(dest + "/index.html"),
+      `${page} links to missing ${path}`,
+    );
+  });
+}
+console.log(
+  `Checked ${count} HTML files and ${items.length} matching items in both feed formats and aliases.`,
+);

@@ -1,0 +1,28 @@
+---
+import Page from "../../layouts/Page.astro";
+import { journal } from "../../lib/journal";
+
+export function getStaticPaths() {
+  return journal.map((post) => ({
+    params: { path: post.path },
+    props: { post },
+  }));
+}
+const { title, date, link, Content } = Astro.props.post;
+---
+
+<Page title={title} sideLabel={date}>
+  <div class="rich-text-block prose">
+    <article class="rich-text-content">
+      {link && (
+        <p>
+          <a href={link}>{new URL(link).hostname} ↗</a>
+        </p>
+      )}
+      <Content />
+      <p>
+        <a href="/journal">Back to the journal</a>
+      </p>
+    </article>
+  </div>
+</Page>

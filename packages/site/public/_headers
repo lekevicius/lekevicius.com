@@ -10,3 +10,13 @@
 # Do not let temporary workers.dev and version-preview URLs compete in search.
 https://:version.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
+
+# Static assets do not inherit Astro endpoint response headers.
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+/feed-articles.xml
+  Content-Type: application/rss+xml; charset=utf-8
+/feed.json
+  Content-Type: application/feed+json; charset=utf-8
+/feed/json/index.json
+  Content-Type: application/feed+json; charset=utf-8

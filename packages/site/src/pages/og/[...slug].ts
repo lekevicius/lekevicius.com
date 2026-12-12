@@ -1,3 +1,4 @@
+import { journal } from "../../lib/journal";
 import { OGImageRoute } from "astro-og-canvas";
 import siteData from "../../content/metadata.json";
 import type {
@@ -78,6 +79,11 @@ const addPage = (
   };
 };
 
+addPage("index", siteData.title, siteData.description);
+addPage("journal", "Journal", "Notes and links from the old site, 2015–2018.");
+for (const post of journal)
+  addPage(`journal/${post.path}`, post.title, post.date);
+
 const pageEntries = (await getContentCollection("pages")) as PageEntry[];
 const projectEntries = (await getContentCollection(
   "projects",
@@ -105,7 +111,7 @@ videoEntries.forEach((entry) => {
 });
 
 articleEntries.forEach((entry) => {
-  const year = new Date(entry.data.createdAt).getFullYear().toString();
+  const year = new Date(entry.data.createdAt).getUTCFullYear().toString();
   const slug = entry.data.slug ?? "";
   addPage(`${year}/${slug}`, entry.data.title, entry.data.description);
 });

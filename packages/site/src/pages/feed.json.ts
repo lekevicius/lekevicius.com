@@ -1,85 +1,41 @@
 import type { APIContext } from "astro";
-
 import siteData from "../content/metadata.json";
-import { blocksToRssHtml } from "../lib/rss/blocksToRssHtml";
-import {
-  getAbsoluteMediaUrl,
-  getArticleUrl,
-  getFeedArticles,
-  getFeedSite,
-  getStrapiPublicUrl,
-  htmlToText,
-} from "../lib/rss/feed";
+import { loadFeed } from "../lib/rss/load";
 
 export async function GET(context: APIContext) {
-  const site = getFeedSite(context);
-  const strapiPublicUrl = getStrapiPublicUrl();
-  const authorName = siteData.author || "Unknown";
-  const authorUrl = siteData.authorUrl || site.toString();
-  const authorAvatar = siteData.authorAvatar || undefined;
-  const icon = new URL("/icons/icon-512x512.png", site).toString();
-  const articles = await getFeedArticles();
-
-  const items = articles.map((article) => {
-    const url = getArticleUrl(article, site);
-    const contentHtml = blocksToRssHtml(article.data.content, {
-      site,
-      strapiPublicUrl,
-    });
-    const contentText = contentHtml
-      ? htmlToText(contentHtml)
-      : article.data.description || article.data.title || "Untitled";
-
-    return {
-      id: url,
-      url,
-      title: article.data.title ?? "Untitled",
-      summary: article.data.description ?? undefined,
-      content_html: contentHtml || undefined,
-      content_text: contentText,
-      image: getAbsoluteMediaUrl(article.data.cover, site, strapiPublicUrl),
-      date_published: new Date(article.data.createdAt).toISOString(),
-      date_modified: new Date(article.data.updatedAt).toISOString(),
-      authors: [
-        {
-          name: authorName,
-          url: authorUrl,
-          avatar: authorAvatar,
-        },
-      ],
-      // Kept for JSON Feed 1.0 readers; 1.1 readers use `authors`.
-      author: {
-        name: authorName,
-        url: authorUrl,
-        avatar: authorAvatar,
-      },
-    };
-  });
-
-  const feedUrl = new URL("/feed.json", site).toString();
+  const { site, items } = await loadFeed(context);
+  const author = {
+    name: siteData.author,
+    url: siteData.authorUrl,
+    avatar: new URL("/avatar.png", site).href,
+  };
+  const feedUrl = new URL("/feed.json", site).href;
   const feed = {
     version: "https://jsonfeed.org/version/1.1",
-    title: siteData.feedTitle ?? "Articles",
-    description: siteData.description ?? undefined,
-    home_page_url: site.toString(),
+    title: siteData.feedTitle,
+    description: siteData.description,
+    home_page_url: site.href,
     feed_url: feedUrl,
-    language: siteData.language || "en-US",
-    user_comment: `This feed is in JSON Feed format. Add this URL to your reader: ${feedUrl}`,
-    icon,
-    favicon: new URL("/favicon.svg", site).toString(),
-    authors: [
-      {
-        name: authorName,
-        url: authorUrl,
-        avatar: authorAvatar,
-      },
-    ],
-    items,
+    language: siteData.language,
+    user_comment: "Add this URL to your feed reader to subscribe.",
+    icon: new URL("/icons/icon-512x512.png", site).href,
+    favicon: new URL("/favicon.svg", site).href,
+    authors: [author],
+    items: items.map((item) => ({
+      id: item.url,
+      url: item.url,
+      title: item.title,
+      summary: item.summary,
+      content_html: item.html || undefined,
+      content_text: item.text,
+      image: item.image,
+      date_published: item.published.toISOString(),
+      date_modified: item.modified.toISOString(),
+      authors: [author],
+      author, // JSON Feed 1.0 readers
+    })),
   };
-
   return new Response(JSON.stringify(feed), {
-    headers: {
-      "Content-Type": "application/feed+json; charset=utf-8",
-    },
+    headers: { "Content-Type": "application/feed+json; charset=utf-8" },
   });
 }
