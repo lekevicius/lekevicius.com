@@ -30,11 +30,13 @@ async function createCollections() {
     throw new Error("STRAPI_URL is required for production builds.");
   }
 
-  // Local drafts remain usable without a CMS or a network connection.
+  // Static pages and the journal can run without the CMS.
   const schemas = connection.url
     ? await generateStrapiSchema(connection).catch((error) => {
         if (import.meta.env.PROD) throw error;
-        console.warn("Strapi unavailable. Showing local drafts only.");
+        console.warn(
+          "Strapi unavailable. Only repository pages are available.",
+        );
         return undefined;
       })
     : undefined;
@@ -57,6 +59,7 @@ async function createCollections() {
                 contentType: name,
                 queryParams: new URLSearchParams({
                   ...populate,
+                  status: "published",
                   "sort[0]": "id:asc",
                   "pagination[page]": String(page),
                   "pagination[pageSize]": "100",

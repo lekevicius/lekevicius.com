@@ -10,3 +10,4 @@ coverage/
 *.log
 /output/launch-drafts/
 /output/launch-drafts.zip
+/output/project-review/

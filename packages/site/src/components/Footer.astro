@@ -1,16 +1,10 @@
 ---
-import { isDevContentEnabled } from "../lib/content";
 import siteData from "../content/metadata.json";
 ---
 
 <footer class="site-footer">
   <p class="colophon">
     <strong>Lekevicius v8</strong>. <a href="/colophon">Colophon</a>.
-    {isDevContentEnabled && (
-      <a data-local-draft href="/drafts">
-        Local drafts
-      </a>
-    )}
   </p>
   <p class="copyright">
     &copy; {siteData.author} 2005-{new Date().getFullYear()}

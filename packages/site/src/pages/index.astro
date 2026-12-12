@@ -8,7 +8,7 @@ import type {
   TalkEntry,
   VideoEntry,
 } from "../lib/strapiTypes";
-import { getContentCollection, isDevContentEnabled } from "../lib/content";
+import { getContentCollection } from "../lib/content";
 import featuredProjectIDs from "../content/featuredProjects";
 import { markdownToHtml } from "../lib/markdown";
 import featuredExperience from "../content/featuredExperience.ts";
@@ -25,10 +25,7 @@ const allArticles = ((await getContentCollection("articles")) as ArticleEntry[])
   )
   .slice(0, 5);
 const allProjects = await getContentCollection("projects");
-const featured = isDevContentEnabled
-  ? ["nicer-qr", "loop", "postcards", "amora"]
-  : featuredProjectIDs;
-const featuredProjects = featured
+const featuredProjects = featuredProjectIDs
   .map((id) => allProjects.find((project) => project.data.slug === id))
   .filter((project): project is ProjectEntry => project !== undefined);
 const allTalks = ((await getContentCollection("talks")) as TalkEntry[])

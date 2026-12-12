@@ -3,17 +3,14 @@ import StrapiImage from "../components/StrapiImage.astro";
 import FocusSection from "../components/FocusSection.astro";
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
-import { getContentCollection, isDevContentEnabled } from "../lib/content";
+import { getContentCollection } from "../lib/content";
 
 const allProjects = await getContentCollection("projects");
-// Drafts are in editorial order. Some archive sources only give a year.
-if (!isDevContentEnabled) {
-  allProjects.sort(
-    (a, b) =>
-      new Date(b.data.releasedAt ?? 0).getTime() -
-      new Date(a.data.releasedAt ?? 0).getTime(),
-  );
-}
+allProjects.sort(
+  (a, b) =>
+    new Date(b.data.releasedAt ?? 0).getTime() -
+    new Date(a.data.releasedAt ?? 0).getTime(),
+);
 const activeProjects = allProjects.filter((project) => project.data.active);
 const inactiveProjects = allProjects.filter((project) => !project.data.active);
 
