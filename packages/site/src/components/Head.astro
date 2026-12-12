@@ -71,7 +71,7 @@ const feedBaseUrl = import.meta.env.DEV
 const rssFeedUrl = new URL("/feed.xml", feedBaseUrl);
 const jsonFeedUrl = new URL("/feed.json", feedBaseUrl);
 const generator = siteData.generator || "Astro";
-const analytics = siteData.analytics;
+const analytics = import.meta.env.PROD ? siteData.analytics : undefined;
 ---
 
 <head>
@@ -162,16 +162,4 @@ const analytics = siteData.analytics;
   />
   <Analytics />
   <ClientRouter />
-  <script>
-    let angle = 0;
-    function animate() {
-      angle = (angle + 2) % 360;
-      document.documentElement.style.setProperty(
-        "--border-angle",
-        angle + "deg",
-      );
-      requestAnimationFrame(animate);
-    }
-    animate();
-  </script>
 </head>

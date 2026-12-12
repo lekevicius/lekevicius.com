@@ -39,6 +39,7 @@ class Gradient {
     // Time tracking
     this.t = 1253106;
     this.last = 0;
+    this.motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     // Dimensions
     this.width = null;
@@ -78,6 +79,7 @@ class Gradient {
       if (this.uniforms.u_shadow_power) {
         this.uniforms.u_shadow_power.value = this.width < 600 ? 5 : 6;
       }
+      if (!this.conf.playing) this.minigl.render();
     };
 
     this.animate = (e) => {
@@ -90,7 +92,7 @@ class Gradient {
       this.minigl.render();
 
       if (this.conf.playing) {
-        requestAnimationFrame(this.animate);
+        this.frame = requestAnimationFrame(this.animate);
       }
     };
 
@@ -105,13 +107,18 @@ class Gradient {
     };
 
     this.pause = () => {
+      cancelAnimationFrame(this.frame);
       this.conf.playing = false;
     };
 
     this.play = () => {
-      requestAnimationFrame(this.animate);
+      if (this.conf.playing || this.motion.matches) return;
       this.conf.playing = true;
+      this.frame = requestAnimationFrame(this.animate);
     };
+
+    this.updateMotion = () =>
+      this.motion.matches ? this.pause() : this.play();
 
     this.refreshColorsFromCss = () => {
       const sourceEl = document.querySelectorAll(".site-container div")[0];
@@ -175,7 +182,7 @@ class Gradient {
       density: [0.06, 0.16],
       zoom: 1,
       rotation: 0,
-      playing: true,
+      playing: false,
     };
 
     if (document.querySelectorAll(".site-container").length < 1) {
@@ -184,6 +191,7 @@ class Gradient {
     }
 
     this.minigl = new MiniGl(this.el, null, null, true);
+    if (!this.minigl.gl) return;
 
     requestAnimationFrame(() => {
       const sourceEl = document.querySelectorAll(".site-container div")[0];
@@ -195,6 +203,8 @@ class Gradient {
   }
 
   disconnect() {
+    this.pause();
+    this.motion.removeEventListener("change", this.updateMotion);
     window.removeEventListener("resize", this.resize);
 
     try {
@@ -254,7 +264,8 @@ class Gradient {
     this.initGradientColors();
     this.initMesh();
     this.resize();
-    requestAnimationFrame(this.animate);
+    this.motion.addEventListener("change", this.updateMotion);
+    this.updateMotion();
     window.addEventListener("resize", this.resize);
     this.attachThemeListeners();
   }
