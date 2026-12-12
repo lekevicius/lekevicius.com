@@ -4,10 +4,10 @@ Use Bun 1.4.5 and Node 24. From this directory run `bun install --frozen-lockfil
 
 ## Reviewing content
 
-- [Launch drafts](http://localhost:4321/drafts) lists the local work. Leave `STRAPI_URL` unset or run `STRAPI_URL='' bun run dev` for a standalone preview.
-- With a read token and `STRAPI_URL`, the preview includes published content. Local entries replace matching slugs in their own collection. Interviews match by URL. To see the CMS version, restart with `DEV_DRAFTS=false bun run dev`.
-- After changing modes, restart the server, including any running background instance. Use `bunx --bun astro dev status` and `bunx --bun astro dev stop` to manage it.
-- Edit drafts in [src/content/drafts](src/content/drafts) and [devContent.ts](src/content/devContent.ts). Their artwork is in [src/assets/dev-content](src/assets/dev-content). Keep the original media, caption and alt text together when adding a block in Strapi. Local preview dates are illustrative.
+- Set `STRAPI_URL` and a read-only `STRAPI_TOKEN` to see the same published content as a build. Restart Astro after changing environment variables. Without a CMS connection, development can show static pages but collections may be empty.
+- Manage drafts in Strapi. Preserve existing text, captions and credits. Where no copy exists, label suggested text **AI draft** and italicize it. Keep it unpublished for review.
+- Compare [People](http://localhost:4321/gallery/people/1), [Media](http://localhost:4321/gallery/media/1) and [Gear](http://localhost:4321/gallery/gear/1) using the tabs on each study. These routes exist only in Astro dev. They leave the published page URLs and content alone.
+- The [gallery studies](src/gallery) use illustrative selections. [Artwork sources](src/gallery/artwork.json) are remote by default. Local copies with matching filenames in `.gallery-art/` take precedence. Review image rights before using any example in the site.
 - The [journal](src/content/journal) uses the original date and slug in each filename. Its historical entries are published with the site. They stay out of the new-article feed.
 - The [launch review](../../docs/launch.md) lists editorial decisions and the sources behind the drafts.
 

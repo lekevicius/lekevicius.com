@@ -19,7 +19,7 @@ Location: Vilnius, Lithuania
 
 Copyright © 2005-2022 Jonas Lekevicius
 
-The content of the website is licensed under the Creative Commons BY-NC-ND 
+The content of the website is licensed under the Creative Commons BY-NC-ND
 license: http://creativecommons.org/licenses/by-nc-nd/3.0/
 
 The design and code are copyrighted. The source is made available:

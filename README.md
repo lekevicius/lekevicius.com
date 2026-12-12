@@ -3,9 +3,9 @@
 This repository contains the lekevicius.com v8 website and the Strapi CMS that
 provides its content.
 
-Start with the [launch review](docs/launch.md) and the [draft index](http://localhost:4321/drafts).
-For a local preview without Strapi, install the site dependencies and run
-`STRAPI_URL='' bun run dev`. Keep the server on localhost.
+Start with the [launch review](docs/launch.md) and [site guide](packages/site/README.md).
+The site reads published entries from Strapi. Keep editorial drafts in the CMS.
+See the [gallery studies](docs/launch.md#gallery-studies) for local layout comparisons.
 
 ## Repository layout
 
