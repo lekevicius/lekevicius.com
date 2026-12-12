@@ -1,0 +1,18 @@
+permissions:
+  better-sqlite3:
+    build: true
+  esbuild:
+    build: true
+  sharp:
+    build: true
+  '@swc/core':
+    build: true
+  core-js-pure:
+    build: false
+
+# Strapi's editor and date utilities use older majors than its design system.
+packageExtensions:
+  '@strapi/design-system@2.5.0':
+    dependencies:
+      codemirror: ^6.0.2
+      date-fns: ^4.1.0

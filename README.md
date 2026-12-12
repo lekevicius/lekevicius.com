@@ -14,8 +14,12 @@ provides its content.
 
 The projects keep their existing package managers and lockfiles:
 
-- `packages/site/` uses Bun.
-- `packages/admin/` uses pnpm and Node.js 18–22.
+- `packages/site/` uses Bun 1.4.5.
+- `packages/admin/` uses pnpm 12.29.0.
+
+Use Node.js 24 for both projects (see `.node-version`). The publisher plugin
+requires Node below 25. Strapi uses TypeScript 5, React 18 and React Router 6.
+Astro Check supports TypeScript through 6.
 
 ## Setup
 

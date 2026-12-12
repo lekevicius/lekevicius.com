@@ -59,7 +59,8 @@ invalidation plan (for example cache tags purged by a protected Strapi webhook).
 
    | Variable                       | Suggested production value                                | Secret? |
    | ------------------------------ | --------------------------------------------------------- | ------- |
-   | `BUN_VERSION`                  | `1.3.14`                                                  | No      |
+   | `BUN_VERSION`                  | `1.4.5`                                                  | No      |
+   | `NODE_VERSION`                 | `24`                                                      | No      |
    | `STRAPI_URL`                   | Public base URL of the deployed Strapi API                | No      |
    | `STRAPI_TOKEN`                 | Read-only Strapi API token                                | Yes     |
    | `SITE_URL`                     | `https://next.lekevicius.com`                             | No      |
