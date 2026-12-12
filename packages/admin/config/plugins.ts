@@ -1,5 +1,5 @@
 export default ({ env }) => ({
-  upload: {
+  upload: env('S3_BUCKET') ? {
     enabled: true,
     config: {
       provider: 'aws-s3',
@@ -26,7 +26,7 @@ export default ({ env }) => ({
         delete: {},
       },
     },
-  },
+  } : { config: { provider: 'local' } },
   publisher: {
     enabled: true,
   },

@@ -1,61 +1,19 @@
-# 🚀 Getting started with Strapi
+# lekevicius.com CMS
 
-Strapi comes with a full featured [Command Line Interface](https://docs.strapi.io/dev-docs/cli) (CLI) which lets you scaffold and manage your project in seconds.
+Use Node 24 and pnpm 12.29.0. Copy `.env.example` to `.env` and replace
+the example secrets. Run `pnpm install --frozen-lockfile`, then `pnpm dev`
+and create a local administrator on http://localhost:1337/admin.
 
-### `develop`
+Without database or bucket settings, development uses SQLite in `.tmp`
+and local media in `public/uploads`. Set `S3_BUCKET` and the matching
+credentials, region and endpoint to use object storage.
 
-Start your Strapi application with autoReload enabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-develop)
+For a separate Postgres environment use `docker compose up --build`.
+This builds the checked-out app. Postgres 17 initializes the configured
+database on the first start of an empty volume. Existing databases retain
+their credentials and data. Keep Compose local and supply real secrets
+before connecting to other services.
 
-```
-npm run develop
-# or
-yarn develop
-```
-
-### `start`
-
-Start your Strapi application with autoReload disabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-start)
-
-```
-npm run start
-# or
-yarn start
-```
-
-### `build`
-
-Build your admin panel. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-build)
-
-```
-npm run build
-# or
-yarn build
-```
-
-## ⚙️ Deployment
-
-Strapi gives you many possible deployment options for your project including [Strapi Cloud](https://cloud.strapi.io). Browse the [deployment section of the documentation](https://docs.strapi.io/dev-docs/deployment) to find the best solution for your use case.
-
-```
-yarn strapi deploy
-```
-
-## 📚 Learn more
-
-- [Resource center](https://strapi.io/resource-center) - Strapi resource center.
-- [Strapi documentation](https://docs.strapi.io) - Official Strapi documentation.
-- [Strapi tutorials](https://strapi.io/tutorials) - List of tutorials made by the core team and the community.
-- [Strapi blog](https://strapi.io/blog) - Official Strapi blog containing articles made by the Strapi team and the community.
-- [Changelog](https://strapi.io/changelog) - Find out about the Strapi product updates, new features and general improvements.
-
-Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/strapi). Your feedback and contributions are welcome!
-
-## ✨ Community
-
-- [Discord](https://discord.strapi.io) - Come chat with the Strapi community including the core team.
-- [Forum](https://forum.strapi.io/) - Place to discuss, ask questions and find answers, show your Strapi project and get feedback or just talk with other Community members.
-- [Awesome Strapi](https://github.com/strapi/awesome-strapi) - A curated list of awesome things related to Strapi.
-
----
-
-<sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+Before upgrading a deployed instance, back up Postgres and media, test
+the upgrade on a copy, and verify permissions, scheduled publishing and
+uploads. Do not start the new image against the only copy of a database.
