@@ -59,12 +59,12 @@ invalidation plan (for example cache tags purged by a protected Strapi webhook).
 
    | Variable                       | Suggested production value                                | Secret? |
    | ------------------------------ | --------------------------------------------------------- | ------- |
-   | `BUN_VERSION`                  | `1.4.5`                                                  | No      |
+   | `BUN_VERSION`                  | `1.4.5`                                                   | No      |
    | `NODE_VERSION`                 | `24`                                                      | No      |
    | `STRAPI_URL`                   | Public base URL of the deployed Strapi API                | No      |
    | `STRAPI_TOKEN`                 | Read-only Strapi API token                                | Yes     |
    | `SITE_URL`                     | `https://next.lekevicius.com`                             | No      |
-   | `PUBLIC_ROBOTS`                | `index, follow`                                           | No      |
+   | `PUBLIC_ROBOTS`                | `noindex, nofollow` on the preview host                   | No      |
    | `PUBLIC_STRAPI_ASSET_BASE_URL` | Public media/CDN base URL, if different from `STRAPI_URL` | No      |
 
    `STRAPI_TOKEN` needs only the read permissions required by the collections in
@@ -106,8 +106,10 @@ A, AAAA, or CNAME record, remove that conflicting record first. A Worker Custom
 Domain is the origin, so do not also configure a Worker Route or a CNAME for the
 same hostname.
 
-If this later moves to another hostname, change `SITE_URL` to that final
-hostname before rebuilding so canonical URLs and the sitemap stay correct.
+At cutover, set `SITE_URL=https://lekevicius.com` and `PUBLIC_ROBOTS=index, follow`
+on the public deployment. Rebuild and check the canonical URLs, feed links,
+share cards and sitemap before inviting subscriptions. Keep separate previews
+out of search. A robots directive does not restrict access to a preview.
 
 ## Rebuild automatically from Strapi
 

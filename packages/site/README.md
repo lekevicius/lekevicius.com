@@ -1,62 +1,20 @@
-# Astro Starter Kit: Basics
+# Lekevicius v8 · website
 
-## Development content
+Use Bun 1.4.5 and Node 24. From this directory run `bun install --frozen-lockfile` and `bun run dev`. The usual address is [localhost:4321](http://localhost:4321/).
 
-`bun run dev` merges local fixtures with every Strapi-backed collection. The
-fixtures exercise articles, pages, projects, talks, videos, moments, and
-appearances, including all rich-text and media display variants. They are
-excluded from production builds.
+## Reviewing content
 
-Useful review routes:
+- [Launch drafts](http://localhost:4321/drafts) lists the local work. Leave `STRAPI_URL` unset or run `STRAPI_URL='' bun run dev` for a standalone preview.
+- With a read token and `STRAPI_URL`, the preview includes published content. Local entries replace matching slugs in their own collection. Interviews match by URL. To see the CMS version, restart with `DEV_DRAFTS=false bun run dev`.
+- After changing modes, restart the server, including any running background instance. Use `bunx --bun astro dev status` and `bunx --bun astro dev stop` to manage it.
+- Edit drafts in [src/content/drafts](src/content/drafts) and [devContent.ts](src/content/devContent.ts). Their artwork is in [src/assets/dev-content](src/assets/dev-content). Keep the original media, caption and alt text together when adding a block in Strapi. Local preview dates are illustrative.
+- The [journal](src/content/journal) uses the original date and slug in each filename. Its historical entries are published with the site. They stay out of the new-article feed.
+- The [launch review](../../docs/launch.md) lists editorial decisions and the sources behind the drafts.
 
-- `/2026/the-quiet-workshop` — article typography, content blocks, and feeds
-- `/dev-content-lab` — the same block showcase in a generic page
-- `/projects`, `/talks`, `/videos`, and `/appearances` — collection variants
-- `/feed.xml` and `/feed.json` — RSS 2.0 and JSON Feed 1.1 output
+## Verifying changes
 
-```sh
-npm create astro@latest -- --template basics
-```
+`bun run test` runs offline. `bun run verify` needs read access to published Strapi content and its schema. It runs tests, type checking and the static build with uploads disabled, then checks the two feeds and aliases, local navigation, share images and archive links. Use `bunx wrangler dev` after that build to check redirects and response headers from `dist`.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+Production builds use the CMS, archive and static pages. They skip all local drafts. Astro optimizes imported images locally. Relative Strapi media paths resolve against `PUBLIC_STRAPI_ASSET_BASE_URL` or `STRAPI_URL`. By default the Worker serves generated share images from `/og/`. Only builds with `OG_PUBLISH=true` upload them to object storage.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+See the [repository setup](../../README.md) and [Cloudflare deployment guide](../../docs/cloudflare.md) for credentials and deployment settings.

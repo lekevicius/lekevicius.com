@@ -3,6 +3,10 @@
 This repository contains the lekevicius.com v8 website and the Strapi CMS that
 provides its content.
 
+Start with the [launch review](docs/launch.md) and the [draft index](http://localhost:4321/drafts).
+For a local preview without Strapi, install the site dependencies and run
+`STRAPI_URL='' bun run dev`. Keep the server on localhost.
+
 ## Repository layout
 
 ```text
@@ -26,15 +30,16 @@ Astro Check supports TypeScript through 6.
 Install each project's dependencies from the repository root:
 
 ```sh
-bun install --cwd packages/site
-pnpm --dir packages/admin install
+bun install --cwd packages/site --frozen-lockfile
+pnpm --dir packages/admin install --frozen-lockfile
 ```
 
-Create local environment files and fill in the required secrets:
+To use Strapi, create the environment files that are missing and fill in
+the required secrets.
 
 ```sh
-cp packages/site/.env.example packages/site/.env
-cp packages/admin/.env.example packages/admin/.env
+cp -n packages/site/.env.example packages/site/.env
+cp -n packages/admin/.env.example packages/admin/.env
 ```
 
 The site needs `STRAPI_URL` and `STRAPI_TOKEN` to load CMS content. The
@@ -59,13 +64,15 @@ The default local ports are `1337` for Strapi and `4321` for Astro. Running
 
 Useful root commands:
 
-| Command                | Purpose                               |
-| ---------------------- | ------------------------------------- |
-| `bun run build`        | Build the Astro site and Strapi admin |
-| `bun run build:site`   | Type-check and build the site         |
-| `bun run build:admin`  | Build the Strapi admin                |
-| `bun run lint`         | Lint the site                         |
-| `bun run format:check` | Check site formatting                 |
+| Command                | Purpose                                 |
+| ---------------------- | --------------------------------------- |
+| `bun run build`        | Build the Astro site and Strapi admin   |
+| `bun run build:site`   | Type-check and build the site           |
+| `bun run build:admin`  | Build the Strapi admin                  |
+| `bun run test`         | Check Markdown, pagination and feeds    |
+| `bun run verify:site`  | Test and verify a build without uploads |
+| `bun run lint`         | Lint the site                           |
+| `bun run format:check` | Check site formatting                   |
 
 ## Deployment
 
