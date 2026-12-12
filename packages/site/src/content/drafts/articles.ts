@@ -114,4 +114,40 @@ I collected sightings in London, New York, Tokyo and Vilnius and separated them 
 These are maps of what I managed to observe that summer. There’s a lot you can’t read from them, including whether a dark patch means an absence of Pokémon or an absence of observations. If you’re in Vilnius today, I’d still recommend the walk up the hill.`,
     ),
   },
+  {
+    slug: "app-clip-codes",
+    title: "Eight characters for the price of one bit",
+    description: "A small discovery inside Apple’s circular App Clip Codes.",
+    content:
+      story(`In 2021 somebody posted an explanation of how Spotify Codes work. I had a [question about a different code](https://news.ycombinator.com/item?id=29214386).
+
+Apple had introduced these lovely little circular barcodes for [App Clips](https://developer.apple.com/design/human-interface-guidelines/app-clips). Five concentric rings of dashes. How do you get a URL into so few dashes?
+
+I have an answer now, and my favourite part of it is two lines in [Olivier Poitrey’s test suite](https://github.com/rs/appclipcode/blob/main/appclipcode_test.go).
+
+~~~
+https://example.com
+https://appclip.example.com
+~~~
+
+Here are the last four bytes of each address after compression. Everything to the left is zero.
+
+~~~
+8e 33 db 36
+ae 33 db 36
+~~~
+
+If you’re a little rusty on your hexadecimal, as I am, here’s the first byte in binary.
+
+~~~
+10001110
+10101110
+~~~
+
+That third bit is the entire difference.
+
+There’s a [special rule in the encoder](https://github.com/rs/appclipcode/blob/main/doc/SPEC.md) that looks for the word \`appclip\` followed by a full stop at the very beginning of the host name. If it’s there, remove it and set a bit. If it isn’t, clear the bit.
+
+Which means I’ve slightly overcharged you in the title. You pay for that bit either way. The eight characters are free.`),
+  },
 ];
