@@ -87,9 +87,7 @@ const sideLabel = getDateLabel();
   videoUrl={videoUrl ?? undefined}
   sideLabel={sideLabel}
 >
-  {
-    page.data.content && (
-      <BlockListRenderer data={page.data.content as StrapiContentComponents} />
-    )
-  }
+  {page.data.content && (
+    <BlockListRenderer data={page.data.content as StrapiContentComponents} />
+  )}
 </Page>

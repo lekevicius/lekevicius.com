@@ -21,56 +21,54 @@ const description = "Podcasts, interviews, and media features.";
   <section class="stacked-title-section">
     <div class="stacked-title-content">
       <ul class="entry-grid">
-        {
-          allAppearances.map((appearance) => {
-            const linkContent = (
-              <>
-                <div class="entry-grid-side-title">
-                  {formatDate(appearance.data.date ?? "")}
-                </div>
-                <div class="entry-grid-content">
-                  <h3>
-                    <span class="font-bold">{appearance.data.publisher}</span>
-                    {appearance.data.type && (
-                      <span class="opacity-80">
-                        {" "}
-                        &middot; {appearance.data.type}
-                      </span>
-                    )}
-                    {appearance.data.language && (
-                      <span class="opacity-80">
-                        {" "}
-                        &middot; {appearance.data.language}
-                      </span>
-                    )}
-                  </h3>
-                  {appearance.data.title && <p>“{appearance.data.title}”</p>}
-                  {appearance.data.description && (
-                    <p class="opacity-80 mt-1">{appearance.data.description}</p>
+        {allAppearances.map((appearance) => {
+          const linkContent = (
+            <>
+              <div class="entry-grid-side-title">
+                {formatDate(appearance.data.date ?? "")}
+              </div>
+              <div class="entry-grid-content">
+                <h3>
+                  <span class="font-bold">{appearance.data.publisher}</span>
+                  {appearance.data.type && (
+                    <span class="opacity-80">
+                      {" "}
+                      &middot; {appearance.data.type}
+                    </span>
                   )}
-                </div>
-              </>
-            );
-
-            return (
-              <li class="entry-grid-item">
-                {appearance.data.link ? (
-                  <a
-                    href={appearance.data.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {linkContent}
-                  </a>
-                ) : (
-                  <div class="block md:grid grid-cols-subgrid col-span-12 px-4 py-3 md:p-0">
-                    {linkContent}
-                  </div>
+                  {appearance.data.language && (
+                    <span class="opacity-80">
+                      {" "}
+                      &middot; {appearance.data.language}
+                    </span>
+                  )}
+                </h3>
+                {appearance.data.title && <p>“{appearance.data.title}”</p>}
+                {appearance.data.description && (
+                  <p class="opacity-80 mt-1">{appearance.data.description}</p>
                 )}
-              </li>
-            );
-          })
-        }
+              </div>
+            </>
+          );
+
+          return (
+            <li class="entry-grid-item">
+              {appearance.data.link ? (
+                <a
+                  href={appearance.data.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {linkContent}
+                </a>
+              ) : (
+                <div class="block md:grid grid-cols-subgrid col-span-12 px-4 py-3 md:p-0">
+                  {linkContent}
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   </section>

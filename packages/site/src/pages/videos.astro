@@ -21,44 +21,42 @@ const description = "Video content, recordings, and more.";
   <section class="stacked-title-section">
     <div class="stacked-title-content">
       <ul class="entry-grid media-grid">
-        {
-          allVideos.map((video) => {
-            return (
-              <li class="entry-grid-item media-grid-item">
-                <a href={`/${video.data.slug}`}>
-                  <div class="media-date entry-grid-side-title">
-                    {formatDate(video.data.releasedAt ?? "")}
-                  </div>
-                  <div class="entry-grid-content-subgrid">
-                    {video.data.image?.formats?.small && (
-                      <div class="media-thumbnail">
-                        <StrapiImage
-                          width={500}
-                          height={281}
-                          loading="eager"
-                          src={video.data.image.formats.small.url}
-                          alt={video.data.title ?? ""}
-                        />
-                      </div>
-                    )}
-                    <div class="media-info">
-                      <h3 class="item-title">
-                        {video.data.tag && (
-                          <span class="item-tag">{video.data.tag}</span>
-                        )}
-                        {video.data.title}
-                        {video.data.note && (
-                          <span class="item-note">{video.data.note}</span>
-                        )}
-                      </h3>
-                      <p class="item-description">{video.data.description}</p>
+        {allVideos.map((video) => {
+          return (
+            <li class="entry-grid-item media-grid-item">
+              <a href={`/${video.data.slug}`}>
+                <div class="media-date entry-grid-side-title">
+                  {formatDate(video.data.releasedAt ?? "")}
+                </div>
+                <div class="entry-grid-content-subgrid">
+                  {video.data.image?.formats?.small && (
+                    <div class="media-thumbnail">
+                      <StrapiImage
+                        width={500}
+                        height={281}
+                        loading="eager"
+                        src={video.data.image.formats.small.url}
+                        alt={video.data.title ?? ""}
+                      />
                     </div>
+                  )}
+                  <div class="media-info">
+                    <h3 class="item-title">
+                      {video.data.tag && (
+                        <span class="item-tag">{video.data.tag}</span>
+                      )}
+                      {video.data.title}
+                      {video.data.note && (
+                        <span class="item-note">{video.data.note}</span>
+                      )}
+                    </h3>
+                    <p class="item-description">{video.data.description}</p>
                   </div>
-                </a>
-              </li>
-            );
-          })
-        }
+                </div>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   </section>

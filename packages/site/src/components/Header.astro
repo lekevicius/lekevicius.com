@@ -29,26 +29,22 @@ const navigationItems = [
             {siteData.title}
             {showSubtitle && <span class="site-name-comma">,</span>}
           </span>
-          {
-            showSubtitle && (
-              <>
-                {" "}
-                <span class="site-subtitle">{subtitle}</span>
-              </>
-            )
-          }
+          {showSubtitle && (
+            <>
+              {" "}
+              <span class="site-subtitle">{subtitle}</span>
+            </>
+          )}
         </h1>
       </div>
     </a>
 
     <nav class="site-navigation" aria-label="Primary navigation">
-      {
-        navigationItems.map(({ label, href }) => (
-          <a href={href} class="site-navigation-link inline-block-link">
-            {label}
-          </a>
-        ))
-      }
+      {navigationItems.map(({ label, href }) => (
+        <a href={href} class="site-navigation-link inline-block-link">
+          {label}
+        </a>
+      ))}
     </nav>
 
     <div class="site-mobile-menu" data-menu data-state="closed">
@@ -72,13 +68,11 @@ const navigationItems = [
         data-menu-panel
         inert
       >
-        {
-          navigationItems.map(({ label, href }) => (
-            <a href={href} class="site-mobile-navigation-link">
-              {label}
-            </a>
-          ))
-        }
+        {navigationItems.map(({ label, href }) => (
+          <a href={href} class="site-mobile-navigation-link">
+            {label}
+          </a>
+        ))}
       </nav>
     </div>
   </div>

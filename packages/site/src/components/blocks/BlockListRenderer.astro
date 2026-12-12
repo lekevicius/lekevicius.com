@@ -9,4 +9,6 @@ type Props = {
 const { data } = Astro.props;
 ---
 
-{data.map((item) => <BlockRenderer data={item} />)}
+{data.map((item) => (
+  <BlockRenderer data={item} />
+))}

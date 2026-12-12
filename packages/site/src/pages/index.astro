@@ -80,224 +80,212 @@ const hasMoments = (await getContentCollection("moments")).length > 0;
         <hr />
       </div>
       <ul class="link-grid">
-        {
-          featuredProjects.map((item) => (
-            <li class="link-grid-item">
-              <a href={`/${item.data.slug}`}>
-                {item.data.image?.formats?.thumbnail && (
-                  <div class="link-grid-item-image">
-                    <StrapiImage
-                      width={156}
-                      height={156}
-                      loading="eager"
-                      src={item.data.image.formats.thumbnail.url}
-                      alt={item.data.title ?? ""}
-                    />
-                  </div>
-                )}
-                <div class="link-grid-item-content">
-                  <h3 class="item-title">
-                    {item.data.tag && (
-                      <span class="item-tag">{item.data.tag}</span>
-                    )}
-                    {item.data.title}
-                    {item.data.note && (
-                      <span class="item-note">{item.data.note}</span>
-                    )}
-                  </h3>
-                  <p class="item-description">{item.data.description}</p>
+        {featuredProjects.map((item) => (
+          <li class="link-grid-item">
+            <a href={`/${item.data.slug}`}>
+              {item.data.image?.formats?.thumbnail && (
+                <div class="link-grid-item-image">
+                  <StrapiImage
+                    width={156}
+                    height={156}
+                    loading="eager"
+                    src={item.data.image.formats.thumbnail.url}
+                    alt={item.data.title ?? ""}
+                  />
                 </div>
-              </a>
-            </li>
-          ))
-        }
+              )}
+              <div class="link-grid-item-content">
+                <h3 class="item-title">
+                  {item.data.tag && (
+                    <span class="item-tag">{item.data.tag}</span>
+                  )}
+                  {item.data.title}
+                  {item.data.note && (
+                    <span class="item-note">{item.data.note}</span>
+                  )}
+                </h3>
+                <p class="item-description">{item.data.description}</p>
+              </div>
+            </a>
+          </li>
+        ))}
       </ul>
       <div class="side-title-footer">
-        <a href="/projects" class="inline-block-link">All Projects…</a>
+        <a href="/projects" class="inline-block-link">
+          All Projects…
+        </a>
       </div>
     </div>
   </section>
 
   <!-- Writing -->
-  {
-    allArticles.length > 0 && (
-      <>
-        <hr />
-        <section class="stacked-title-section">
-          <div class="stacked-title-title">
-            <h2>Writing</h2>
+  {allArticles.length > 0 && (
+    <>
+      <hr />
+      <section class="stacked-title-section">
+        <div class="stacked-title-title">
+          <h2>Writing</h2>
+        </div>
+        <div class="stacked-title-content">
+          <ul class="entry-grid articles-grid">
+            {allArticles.map((article, index) => {
+              const year = new Date(article.data.createdAt).getFullYear();
+              return (
+                <li class="entry-grid-item articles-grid-item">
+                  <a href={`/${year}/${article.data.slug}`}>
+                    <div class="article-date entry-grid-side-title">
+                      {formatDate(article.data.createdAt)}
+                    </div>
+                    <div class="entry-grid-content-subgrid">
+                      <h3 class="item-title">{article.data.title}</h3>
+                      {index < 3 && (
+                        <p class="item-description">
+                          {article.data.description}
+                        </p>
+                      )}
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <div class="entry-grid-footer justify-between">
+            <a href="/writing" class="inline-block-link">
+              All Articles…
+            </a>
+            {/* <a href="/feed.xml" class="inline-block-link flex! items-center gap-x-1 text-text/30!"><RSSIcon class="size-4" /> RSS</a> */}
           </div>
-          <div class="stacked-title-content">
-            <ul class="entry-grid articles-grid">
-              {allArticles.map((article, index) => {
-                const year = new Date(article.data.createdAt).getFullYear();
-                return (
-                  <li class="entry-grid-item articles-grid-item">
-                    <a href={`/${year}/${article.data.slug}`}>
-                      <div class="article-date entry-grid-side-title">
-                        {formatDate(article.data.createdAt)}
-                      </div>
-                      <div class="entry-grid-content-subgrid">
-                        <h3 class="item-title">{article.data.title}</h3>
-                        {index < 3 && (
-                          <p class="item-description">
-                            {article.data.description}
-                          </p>
-                        )}
-                      </div>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-            <div class="entry-grid-footer justify-between">
-              <a href="/writing" class="inline-block-link">
-                All Articles…
-              </a>
-              {/* <a href="/feed.xml" class="inline-block-link flex! items-center gap-x-1 text-text/30!"><RSSIcon class="size-4" /> RSS</a> */}
-            </div>
-          </div>
-        </section>
-      </>
-    )
-  }
+        </div>
+      </section>
+    </>
+  )}
 
   <!-- Videos -->
-  {
-    allVideos.length > 0 && (
-      <>
-        <hr />
-        <section class="stacked-title-section">
-          <div class="stacked-title-title">
-            <h2>Videos</h2>
-          </div>
-          <div class="stacked-title-content">
-            <ul class="entry-grid media-grid">
-              {allVideos.map((video) => {
-                return (
-                  <li class="entry-grid-item media-grid-item">
-                    <a href={`/${video.data.slug}`}>
-                      <div class="media-date entry-grid-side-title">
-                        {formatDate(video.data.releasedAt ?? "")}
-                      </div>
-                      <div class="entry-grid-content-subgrid">
-                        {video.data.image?.formats?.small && (
-                          <div class="media-thumbnail">
-                            <StrapiImage
-                              width={500}
-                              height={281}
-                              loading="eager"
-                              src={video.data.image.formats.small.url}
-                              alt={video.data.title ?? ""}
-                            />
-                          </div>
-                        )}
-                        <div class="media-info">
-                          <h3 class="item-title">
-                            {video.data.tag && (
-                              <span class="item-tag">{video.data.tag}</span>
-                            )}
-                            {video.data.title}
-                            {video.data.note && (
-                              <span class="item-note">{video.data.note}</span>
-                            )}
-                          </h3>
-                          <p class="item-description">
-                            {video.data.description}
-                          </p>
+  {allVideos.length > 0 && (
+    <>
+      <hr />
+      <section class="stacked-title-section">
+        <div class="stacked-title-title">
+          <h2>Videos</h2>
+        </div>
+        <div class="stacked-title-content">
+          <ul class="entry-grid media-grid">
+            {allVideos.map((video) => {
+              return (
+                <li class="entry-grid-item media-grid-item">
+                  <a href={`/${video.data.slug}`}>
+                    <div class="media-date entry-grid-side-title">
+                      {formatDate(video.data.releasedAt ?? "")}
+                    </div>
+                    <div class="entry-grid-content-subgrid">
+                      {video.data.image?.formats?.small && (
+                        <div class="media-thumbnail">
+                          <StrapiImage
+                            width={500}
+                            height={281}
+                            loading="eager"
+                            src={video.data.image.formats.small.url}
+                            alt={video.data.title ?? ""}
+                          />
                         </div>
+                      )}
+                      <div class="media-info">
+                        <h3 class="item-title">
+                          {video.data.tag && (
+                            <span class="item-tag">{video.data.tag}</span>
+                          )}
+                          {video.data.title}
+                          {video.data.note && (
+                            <span class="item-note">{video.data.note}</span>
+                          )}
+                        </h3>
+                        <p class="item-description">{video.data.description}</p>
                       </div>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-            <div class="entry-grid-footer">
-              <a href="/videos" class="inline-block-link">
-                All Videos…
-              </a>
-              <a
-                href="https://www.youtube.com/@FromFirstPrinciples"
-                class="arrow-link"
-              >
-                Subscribe on YouTube
-              </a>
-            </div>
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <div class="entry-grid-footer">
+            <a href="/videos" class="inline-block-link">
+              All Videos…
+            </a>
+            <a
+              href="https://www.youtube.com/@FromFirstPrinciples"
+              class="arrow-link"
+            >
+              Subscribe on YouTube
+            </a>
           </div>
-        </section>
-      </>
-    )
-  }
+        </div>
+      </section>
+    </>
+  )}
 
   <!-- Talks -->
-  {
-    allTalks.length > 0 && (
-      <>
-        <hr />
-        <section class="stacked-title-section">
-          <div class="stacked-title-title">
-            <h2>Talks</h2>
-          </div>
-          <div class="stacked-title-content">
-            <ul class="entry-grid media-grid">
-              {allTalks.map((talk) => {
-                return (
-                  <li class="entry-grid-item media-grid-item">
-                    <a href={`/${talk.data.slug}`}>
-                      <div class="media-date entry-grid-side-title">
-                        {formatDate(talk.data.presentedAt ?? "")}
-                      </div>
-                      <div class="entry-grid-content-subgrid">
-                        {talk.data.image?.formats?.small && (
-                          <div class="media-thumbnail">
-                            <StrapiImage
-                              width={500}
-                              height={281}
-                              loading="lazy"
-                              src={talk.data.image.formats.small.url}
-                              alt={talk.data.title ?? ""}
-                            />
-                          </div>
-                        )}
-                        <div class="media-info">
-                          <h3 class="item-title">
-                            {talk.data.tag && (
-                              <span class="item-tag">{talk.data.tag}</span>
-                            )}
-                            {talk.data.title}
-                            {talk.data.note && (
-                              <span class="item-note">{talk.data.note}</span>
-                            )}
-                          </h3>
-                          <p class="item-description">
-                            {talk.data.description}
-                          </p>
+  {allTalks.length > 0 && (
+    <>
+      <hr />
+      <section class="stacked-title-section">
+        <div class="stacked-title-title">
+          <h2>Talks</h2>
+        </div>
+        <div class="stacked-title-content">
+          <ul class="entry-grid media-grid">
+            {allTalks.map((talk) => {
+              return (
+                <li class="entry-grid-item media-grid-item">
+                  <a href={`/${talk.data.slug}`}>
+                    <div class="media-date entry-grid-side-title">
+                      {formatDate(talk.data.presentedAt ?? "")}
+                    </div>
+                    <div class="entry-grid-content-subgrid">
+                      {talk.data.image?.formats?.small && (
+                        <div class="media-thumbnail">
+                          <StrapiImage
+                            width={500}
+                            height={281}
+                            loading="lazy"
+                            src={talk.data.image.formats.small.url}
+                            alt={talk.data.title ?? ""}
+                          />
                         </div>
+                      )}
+                      <div class="media-info">
+                        <h3 class="item-title">
+                          {talk.data.tag && (
+                            <span class="item-tag">{talk.data.tag}</span>
+                          )}
+                          {talk.data.title}
+                          {talk.data.note && (
+                            <span class="item-note">{talk.data.note}</span>
+                          )}
+                        </h3>
+                        <p class="item-description">{talk.data.description}</p>
                       </div>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-            <div class="entry-grid-footer">
-              <a href="/talks" class="inline-block-link">
-                All Talks…
-              </a>
-            </div>
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <div class="entry-grid-footer">
+            <a href="/talks" class="inline-block-link">
+              All Talks…
+            </a>
           </div>
-        </section>
-      </>
-    )
-  }
+        </div>
+      </section>
+    </>
+  )}
 
-  {
-    hasMoments && (
-      <Fragment>
-        <hr />
-        <Now />
-      </Fragment>
-    )
-  }
+  {hasMoments && (
+    <Fragment>
+      <hr />
+      <Now />
+    </Fragment>
+  )}
 
   <hr />
 
@@ -313,28 +301,26 @@ const hasMoments = (await getContentCollection("moments")).length > 0;
     </div>
     <div class="stacked-title-content">
       <ul class="entry-grid">
-        {
-          featuredExperience.map((experience) => {
-            return (
-              <li class="entry-grid-item featured-experience-item">
-                <div class="featured-experience-date entry-grid-side-title">
-                  {experience.period}
-                </div>
-                <div class="entry-grid-content">
-                  {experience.role && experience.company && (
-                    <h3 class="featured-experience-title font-bold mb-1">
-                      {experience.role}, {experience.company}
-                    </h3>
-                  )}
-                  <div
-                    class="opacity-80"
-                    set:html={markdownToHtml(experience.description)}
-                  />
-                </div>
-              </li>
-            );
-          })
-        }
+        {featuredExperience.map((experience) => {
+          return (
+            <li class="entry-grid-item featured-experience-item">
+              <div class="featured-experience-date entry-grid-side-title">
+                {experience.period}
+              </div>
+              <div class="entry-grid-content">
+                {experience.role && experience.company && (
+                  <h3 class="featured-experience-title font-bold mb-1">
+                    {experience.role}, {experience.company}
+                  </h3>
+                )}
+                <div
+                  class="opacity-80"
+                  set:html={markdownToHtml(experience.description)}
+                />
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </div>
   </section>

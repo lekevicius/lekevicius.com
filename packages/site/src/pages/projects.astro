@@ -39,37 +39,35 @@ const description = "Apps, tools, and creative works.";
     </div>
     <div class="side-title-content">
       <ul class="link-grid">
-        {
-          activeProjects.map((item) => (
-            <li class="link-grid-item">
-              <a href={`/${item.data.slug}`}>
-                {item.data.image?.formats?.thumbnail && (
-                  <div class="link-grid-item-image">
-                    <StrapiImage
-                      width={156}
-                      height={156}
-                      loading="eager"
-                      src={item.data.image.formats.thumbnail.url}
-                      alt={item.data.title ?? ""}
-                    />
-                  </div>
-                )}
-                <div class="link-grid-item-content">
-                  <h3 class="item-title">
-                    {item.data.tag && (
-                      <span class="item-tag">{item.data.tag}</span>
-                    )}
-                    {item.data.title}
-                    {item.data.note && (
-                      <span class="item-note">{item.data.note}</span>
-                    )}
-                  </h3>
-                  <p class="item-description">{item.data.description}</p>
+        {activeProjects.map((item) => (
+          <li class="link-grid-item">
+            <a href={`/${item.data.slug}`}>
+              {item.data.image?.formats?.thumbnail && (
+                <div class="link-grid-item-image">
+                  <StrapiImage
+                    width={156}
+                    height={156}
+                    loading="eager"
+                    src={item.data.image.formats.thumbnail.url}
+                    alt={item.data.title ?? ""}
+                  />
                 </div>
-              </a>
-            </li>
-          ))
-        }
+              )}
+              <div class="link-grid-item-content">
+                <h3 class="item-title">
+                  {item.data.tag && (
+                    <span class="item-tag">{item.data.tag}</span>
+                  )}
+                  {item.data.title}
+                  {item.data.note && (
+                    <span class="item-note">{item.data.note}</span>
+                  )}
+                </h3>
+                <p class="item-description">{item.data.description}</p>
+              </div>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -80,37 +78,35 @@ const description = "Apps, tools, and creative works.";
     </div>
     <div class="side-title-content">
       <ul class="link-grid">
-        {
-          inactiveProjects.map((item) => (
-            <li class="link-grid-item">
-              <a href={`/${item.data.slug}`}>
-                {item.data.image?.formats?.thumbnail && (
-                  <div class="link-grid-item-image">
-                    <StrapiImage
-                      width={156}
-                      height={156}
-                      loading="eager"
-                      src={item.data.image.formats.thumbnail.url}
-                      alt={item.data.title ?? ""}
-                    />
-                  </div>
-                )}
-                <div class="link-grid-item-content">
-                  <h3 class="item-title">
-                    {item.data.tag && (
-                      <span class="item-tag">{item.data.tag}</span>
-                    )}
-                    {item.data.title}
-                    {item.data.note && (
-                      <span class="item-note">{item.data.note}</span>
-                    )}
-                  </h3>
-                  <p class="item-description">{item.data.description}</p>
+        {inactiveProjects.map((item) => (
+          <li class="link-grid-item">
+            <a href={`/${item.data.slug}`}>
+              {item.data.image?.formats?.thumbnail && (
+                <div class="link-grid-item-image">
+                  <StrapiImage
+                    width={156}
+                    height={156}
+                    loading="eager"
+                    src={item.data.image.formats.thumbnail.url}
+                    alt={item.data.title ?? ""}
+                  />
                 </div>
-              </a>
-            </li>
-          ))
-        }
+              )}
+              <div class="link-grid-item-content">
+                <h3 class="item-title">
+                  {item.data.tag && (
+                    <span class="item-tag">{item.data.tag}</span>
+                  )}
+                  {item.data.title}
+                  {item.data.note && (
+                    <span class="item-note">{item.data.note}</span>
+                  )}
+                </h3>
+                <p class="item-description">{item.data.description}</p>
+              </div>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </section>

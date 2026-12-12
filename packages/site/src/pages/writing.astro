@@ -21,24 +21,22 @@ const description = "Articles, essays, and thoughts.";
   <section class="stacked-title-section">
     <div class="stacked-title-content">
       <ul class="entry-grid articles-grid">
-        {
-          allArticles.map((article) => {
-            const year = new Date(article.data.createdAt).getFullYear();
-            return (
-              <li class="entry-grid-item articles-grid-item">
-                <a href={`/${year}/${article.data.slug}`}>
-                  <div class="article-date entry-grid-side-title">
-                    {formatDate(article.data.createdAt)}
-                  </div>
-                  <div class="entry-grid-content-subgrid">
-                    <h3 class="item-title">{article.data.title}</h3>
-                    <p class="item-description">{article.data.description}</p>
-                  </div>
-                </a>
-              </li>
-            );
-          })
-        }
+        {allArticles.map((article) => {
+          const year = new Date(article.data.createdAt).getFullYear();
+          return (
+            <li class="entry-grid-item articles-grid-item">
+              <a href={`/${year}/${article.data.slug}`}>
+                <div class="article-date entry-grid-side-title">
+                  {formatDate(article.data.createdAt)}
+                </div>
+                <div class="entry-grid-content-subgrid">
+                  <h3 class="item-title">{article.data.title}</h3>
+                  <p class="item-description">{article.data.description}</p>
+                </div>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   </section>

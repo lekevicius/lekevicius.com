@@ -109,16 +109,12 @@ const analytics = siteData.analytics;
   <meta name="apple-mobile-web-app-title" content={appleTitle} />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 
-  {
-    Array.isArray(analytics?.preconnect) &&
-      analytics.preconnect.map((href) => <link rel="preconnect" href={href} />)
-  }
-  {
-    Array.isArray(analytics?.dnsPrefetch) &&
-      analytics.dnsPrefetch.map((href) => (
-        <link rel="dns-prefetch" href={href} />
-      ))
-  }
+  {Array.isArray(analytics?.preconnect) &&
+    analytics.preconnect.map((href) => <link rel="preconnect" href={href} />)}
+  {Array.isArray(analytics?.dnsPrefetch) &&
+    analytics.dnsPrefetch.map((href) => (
+      <link rel="dns-prefetch" href={href} />
+    ))}
 
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link
@@ -158,7 +154,6 @@ const analytics = siteData.analytics;
       sameAs: Array.isArray(siteData.sameAs) ? siteData.sameAs : undefined,
     })}
   />
-
   <Analytics />
   <ClientRouter />
   <script>

@@ -44,23 +44,19 @@ const description = "Work experience and education, so far.";
         games, magazines, videos — for over 15 years. Here are a couple of
         clients that I had the pleasure to work with.
       </p>
-      <ul
-        class="grid grid-cols-2 md:grid-cols-4 span-all px-4 py-3 gap-4 client-list"
-      >
-        {
-          clientsData.clients.map((client) => (
-            <li class="flex justify-center items-center md:justify-start">
-              <figure
-                class="p-1 rounded-lg col-span-2 flex justify-center"
-                data-tooltip={client.contribution}
-                data-tooltip-title={client.name}
-                aria-label={`${client.name}: ${client.contribution}`}
-                tabindex="0"
-                set:html={clientsLogoObject[client.logo]}
-              />
-            </li>
-          ))
-        }
+      <ul class="grid grid-cols-2 md:grid-cols-4 span-all px-4 py-3 gap-4 client-list">
+        {clientsData.clients.map((client) => (
+          <li class="flex justify-center items-center md:justify-start">
+            <figure
+              class="p-1 rounded-lg col-span-2 flex justify-center"
+              data-tooltip={client.contribution}
+              data-tooltip-title={client.name}
+              aria-label={`${client.name}: ${client.contribution}`}
+              tabindex="0"
+              set:html={clientsLogoObject[client.logo]}
+            />
+          </li>
+        ))}
       </ul>
       <p class="span-all opacity-60 text-xs tracking-wide">
         I am not available for any freelance or contract work.
