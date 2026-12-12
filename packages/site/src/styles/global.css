@@ -224,6 +224,10 @@ p a:hover {
   @apply max-w-4xl mx-auto flex flex-col gap-y-4 md:my-12 p-2 md:p-0 md:grid grid-cols-12 md:gap-y-8 text-base leading-7;
 }
 
+.site-main {
+  @apply flex flex-col gap-y-4 md:grid md:grid-cols-subgrid md:col-span-12 md:gap-y-8;
+}
+
 .site-header {
   @apply p-4 md:gap-y-0 md:p-0 md:grid grid-cols-subgrid col-span-12;
 
@@ -895,7 +899,8 @@ button:focus-visible {
   @apply mb-0;
 }
 
-.site-container > hr {
+.site-container > hr,
+.site-main > hr {
   @apply border-surface-text col-span-12 opacity-10 mx-4;
 }
 hr {

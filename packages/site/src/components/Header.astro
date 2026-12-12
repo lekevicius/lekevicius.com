@@ -3,6 +3,7 @@ import Logo from "../assets/images/logo.svg";
 import siteData from "../content/metadata.json";
 
 const isHome = Astro.url.pathname === "/";
+const Brand = isHome ? "h1" : "div";
 const subtitle = siteData.subtitle.trim();
 const hasSubtitle = subtitle.length > 0;
 const showSubtitle = hasSubtitle && isHome;
@@ -19,12 +20,12 @@ const navigationItems = [
   data-has-subtitle={hasSubtitle ? "true" : undefined}
 >
   <div class="site-header-bar">
-    <a href="/" aria-label="Home" class="site-header-brand">
+    <a href="/" aria-label={`${siteData.title} home`} class="site-header-brand">
       <div class="site-logo">
         <Logo />
       </div>
       <div class="site-header-title">
-        <h1 class="site-name">
+        <Brand class="site-name">
           <span class="site-name-title">
             {siteData.title}
             {showSubtitle && <span class="site-name-comma">,</span>}
@@ -35,7 +36,7 @@ const navigationItems = [
               <span class="site-subtitle">{subtitle}</span>
             </>
           )}
-        </h1>
+        </Brand>
       </div>
     </a>
 
@@ -76,8 +77,5 @@ const navigationItems = [
       </nav>
     </div>
   </div>
-  <!-- <p class="site-description">
-    We live in the age of magic. For now, we call it AI.<br /> I&nbsp;<a href="/writing">write</a> and <a href="/talks">speak</a> about it, and <a href="/projects">build tools</a> with it.
-  </p> -->
   {isHome && <p class="site-description mb-0!">{siteData.description}</p>}
 </header>

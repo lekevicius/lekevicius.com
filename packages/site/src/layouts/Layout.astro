@@ -17,7 +17,13 @@ const { title, description, image, bodyClass } = Astro.props;
 <html lang="en">
   <Head title={title} description={description} image={image} />
   <body class={bodyClass}>
-    <section id="art" transition:persist>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-background focus:p-3"
+    >
+      Skip to content
+    </a>
+    <section id="art" aria-hidden="true" transition:persist>
       <canvas
         id="artCanvas"
         class="fixed top-0 left-0 -z-10 user-select-none pointer-events-none"
@@ -26,7 +32,9 @@ const { title, description, image, bodyClass } = Astro.props;
     </section>
     <div class="site-container">
       <Header />
-      <slot />
+      <main id="main" tabindex="-1" class="site-main">
+        <slot />
+      </main>
       <ContactLinks />
       <Footer />
     </div>
