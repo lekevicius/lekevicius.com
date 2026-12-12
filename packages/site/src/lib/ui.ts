@@ -15,6 +15,8 @@ const MENU_SELECTOR = "[data-menu]";
 const MENU_TOGGLE_SELECTOR = "[data-menu-toggle]";
 const MENU_PANEL_SELECTOR = "[data-menu-panel]";
 const TOOLTIP_ID = "ui-tooltip";
+const BORDER_SELECTOR =
+  ".block-link, .link-grid-item > a, .entry-grid-item > a";
 
 const TOOLTIP_SHOW_DELAY = 400;
 const TOOLTIP_SWITCH_GRACE_PERIOD = 250;
@@ -428,6 +430,28 @@ function handleTooltipLeave(event: MouseEvent | FocusEvent) {
   });
 }
 
+// A CSS-animated angle can change in computed styles without repainting the
+// masked gradient. Drive just the hovered link, at one turn every three seconds.
+function startLinkBorders() {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let link: HTMLElement | null = null;
+  let frame = 0;
+  function draw(time: number) {
+    if (!link || !link.isConnected || reduced.matches) return;
+    link.style.setProperty("--border-angle", `${(time % 3000) * 0.12}deg`);
+    frame = requestAnimationFrame(draw);
+  }
+  function update() {
+    cancelAnimationFrame(frame);
+    link?.style.removeProperty("--border-angle");
+    link = document.querySelector<HTMLElement>(`:is(${BORDER_SELECTOR}):hover`);
+    if (link && !reduced.matches) frame = requestAnimationFrame(draw);
+  }
+  document.addEventListener("mouseover", update);
+  document.addEventListener("mouseleave", update);
+  reduced.addEventListener("change", update);
+}
+
 function initializeUi(root: ParentNode = document) {
   if (tooltipTarget && !tooltipTarget.isConnected) resetTooltip();
   if (toast && !toast.isConnected) toast = null;
@@ -445,6 +469,7 @@ export function startUi() {
   if (started) return;
   started = true;
 
+  startLinkBorders();
   document.addEventListener("click", handleDocumentClick);
   document.addEventListener("keydown", handleDocumentKeydown);
   document.addEventListener("mouseover", handleTooltipEnter);
