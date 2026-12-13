@@ -5,7 +5,7 @@ provides its content.
 
 Start with the [launch review](docs/launch.md) and [site guide](packages/site/README.md).
 The site reads published entries from Strapi. Keep editorial drafts in the CMS.
-See the [gallery studies](docs/launch.md#gallery-studies) for local layout comparisons.
+Use the [gallery editing guide](packages/site/README.md#gallery-pages) to update People, Media and Gear.
 
 ## Repository layout
 
