@@ -5,7 +5,9 @@ WORKDIR /opt/app
 ENV STRAPI_TELEMETRY_DISABLED=true
 RUN npm install -g pnpm@12.29.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches ./patches
 RUN --mount=type=cache,target=/pnpm/store \
+    --mount=type=cache,target=/root/.cache/pnpm \
     pnpm install --frozen-lockfile --store-dir=/pnpm/store
 COPY . .
 RUN pnpm build

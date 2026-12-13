@@ -16,3 +16,20 @@ packageExtensions:
     dependencies:
       codemirror: ^6.0.2
       date-fns: ^4.1.0
+
+# Keep the overrides limited to consumers still pulling vulnerable versions.
+overrides:
+  '@strapi/cloud-cli>tar': 8.1.7
+  '@strapi/data-transfer>tar': 8.1.7
+  'minimatch@11': 11.0.12
+  'glob@13': 14.0.9
+  # The old Node transport uses rimraf 3, which requires callback-based glob 7.
+  'react-query>broadcast-channel': 7.3.0
+  '@modelcontextprotocol/node>@hono/node-server': 2.1.11
+  'css-select>css-what': 8.1.0
+  'koa-body>zod': 4.6.7
+  'koa-session>zod': 4.6.7
+
+# koa-session defines its callback signatures with Zod's v3 function API.
+patchedDependencies:
+  koa-session@7.0.2: patches/koa-session@7.0.2.patch

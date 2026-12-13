@@ -1,0 +1,36 @@
+diff --git a/dist/commonjs/index.d.ts b/dist/commonjs/index.d.ts
+--- a/dist/commonjs/index.d.ts
++++ b/dist/commonjs/index.d.ts
+@@ -1,3 +1,3 @@
+-import z from 'zod';
++import z from 'zod/v3';
+ export declare const SessionOptions: z.ZodObject<{
+     /**
+diff --git a/dist/commonjs/index.js b/dist/commonjs/index.js
+--- a/dist/commonjs/index.js
++++ b/dist/commonjs/index.js
+@@ -10,5 +10,5 @@
+ const node_crypto_1 = require("node:crypto");
+ const is_type_of_1 = require("is-type-of");
+-const zod_1 = __importDefault(require("zod"));
++const zod_1 = __importDefault(require("zod/v3"));
+ const context_js_1 = require("./context.js");
+ const util_js_1 = __importDefault(require("./util.js"));
+diff --git a/dist/esm/index.d.ts b/dist/esm/index.d.ts
+--- a/dist/esm/index.d.ts
++++ b/dist/esm/index.d.ts
+@@ -1,3 +1,3 @@
+-import z from 'zod';
++import z from 'zod/v3';
+ export declare const SessionOptions: z.ZodObject<{
+     /**
+diff --git a/dist/esm/index.js b/dist/esm/index.js
+--- a/dist/esm/index.js
++++ b/dist/esm/index.js
+@@ -3,5 +3,5 @@
+ import { randomUUID } from 'node:crypto';
+ import { isClass } from 'is-type-of';
+-import z from 'zod';
++import z from 'zod/v3';
+ import { ContextSession } from './context.js';
+ import util from './util.js';
