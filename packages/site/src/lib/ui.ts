@@ -431,24 +431,38 @@ function handleTooltipLeave(event: MouseEvent | FocusEvent) {
 }
 
 // A CSS-animated angle can change in computed styles without repainting the
-// masked gradient. Drive just the hovered link, at one turn every three seconds.
+// masked gradient. Keep rotating until the border has completely faded out.
 function startLinkBorders() {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let link: HTMLElement | null = null;
+  const links = new Set<HTMLElement>();
   let frame = 0;
   function draw(time: number) {
-    if (!link || !link.isConnected || reduced.matches) return;
-    link.style.setProperty("--border-angle", `${(time % 3000) * 0.12}deg`);
-    frame = requestAnimationFrame(draw);
+    const angle = `${(time % 3000) * 0.12}deg`;
+    for (const link of links) {
+      if (
+        !link.isConnected ||
+        reduced.matches ||
+        (!link.matches(":hover") &&
+          getComputedStyle(link, "::before").opacity === "0")
+      ) {
+        links.delete(link);
+        link.style.removeProperty("--border-angle");
+      } else {
+        link.style.setProperty("--border-angle", angle);
+      }
+    }
+    frame = links.size ? requestAnimationFrame(draw) : 0;
   }
   function update() {
-    cancelAnimationFrame(frame);
-    link?.style.removeProperty("--border-angle");
-    link = document.querySelector<HTMLElement>(`:is(${BORDER_SELECTOR}):hover`);
-    if (link && !reduced.matches) frame = requestAnimationFrame(draw);
+    if (reduced.matches) return;
+    const link = document.querySelector<HTMLElement>(
+      `:is(${BORDER_SELECTOR}):hover`,
+    );
+    if (!link) return;
+    links.add(link);
+    if (!frame) frame = requestAnimationFrame(draw);
   }
   document.addEventListener("mouseover", update);
-  document.addEventListener("mouseleave", update);
   reduced.addEventListener("change", update);
 }
 
