@@ -62,7 +62,7 @@ Treat 1 January 2027 as a proposed date. No launch, deployment or email has been
 
 ## Feed and route checks
 
-The two feeds contain the newest 30 **articles** after fetching every Strapi page. The original Sliding Screens article, projects, talks and appearances stay out. The [Astro RSS recipe](https://docs.astro.build/en/recipes/rss/), [JSON Feed 1.1](https://www.jsonfeed.org/version/1.1/) and [MacStories feed](https://www.macstories.net/feed/json/) informed the review. The formats share dates, identifiers, full HTML and absolute links. JSON also includes plain text and optional cover art. RSS and JSON links appear in each page head.
+The two feeds contain all published **articles** after fetching every Strapi page. The original Sliding Screens article, projects, talks and appearances stay out. The [Astro RSS recipe](https://docs.astro.build/en/recipes/rss/), [JSON Feed 1.1](https://www.jsonfeed.org/version/1.1/) and [MacStories feed](https://www.macstories.net/feed/json/) informed the review. The formats share dates, identifiers, full HTML and absolute links. JSON also includes plain text and optional cover art. RSS and JSON links appear in each page head.
 
 [Bun Markdown](https://bun.com/docs/runtime/markdown) renders CMS Markdown for pages and feeds. Its API is still marked unstable. Keep the runtime pinned and rerun the rendering tests when upgrading. Parsed HTML is sanitized before use. Sliding Screens Pattern and the colophon use Astro’s Markdown handling.
 
@@ -75,7 +75,7 @@ The two feeds contain the newest 30 **articles** after fetching every Strapi pag
 | `/projects/infinite-loop/`                             | Permanent redirect to `/loop`                |
 | `/drafts`, `/gallery/people/1`                         | 404 on a production build                    |
 
-The local production build verified 49 HTML files and three published articles in both feeds. An offline test exercised two pages of 20 entries and the 30-item limit. A real feed-reader subscription and public-host cache refresh still need checking at cutover.
+The local production build verified 49 HTML files and three published articles in both feeds. Offline tests verify that all 40 articles from two pages reach the feeds and all 1,007 project records from eleven pages reach the site. A real feed-reader subscription and public-host cache refresh still need checking at cutover.
 
 ## Later
 

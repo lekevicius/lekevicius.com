@@ -3,8 +3,8 @@ type StrapiPage<T> = {
   meta: { pagination: { page: number; pageCount: number; total: number } };
 };
 
-// Strapi caps page size. Walk every page in stable order, including for archives
-// that are longer than the feeds. Never publish a partial collection.
+// Older CMS deployments may cap each response. Walk every page and check
+// the final unique count against the total before rendering anything.
 export async function collectPages<T extends { documentId: string }>(
   fetchPage: (page: number) => Promise<StrapiPage<T>>,
 ) {

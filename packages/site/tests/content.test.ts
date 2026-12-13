@@ -76,7 +76,7 @@ test("feed links use article URL, local media stay local, and CMS uploads use th
   expect(html).not.toMatch(/javascript:|<I &/);
 });
 
-test("pagination precedes sorting and feed truncation", async () => {
+test("feeds include all published articles across CMS pages in newest-first order", async () => {
   const result = await collectPages(async (page) => ({
     data: Array.from({ length: 20 }, (_, i) => ({
       documentId: String((page - 1) * 20 + i),
@@ -110,11 +110,29 @@ test("pagination precedes sorting and feed truncation", async () => {
     ),
     site,
   );
-  expect(items).toHaveLength(30);
+  expect(items).toHaveLength(40);
   expect(items[0].url).toBe("https://test.example/2026/39");
-  expect(items[29].url).toBe("https://test.example/2025/10");
+  expect(items[39].url).toBe("https://test.example/2025/0");
   expect(items[0].text).toBe("Tom & Jerry.");
   expect(items[0].modified).toEqual(items[0].published);
+});
+
+test("the project index can grow beyond both the old API limit and the batch size", async () => {
+  const total = 1007;
+  const projects = await collectPages(async (page) => {
+    const start = (page - 1) * 100;
+    return {
+      data: Array.from(
+        { length: Math.min(total - start, 100) },
+        (_, index) => ({
+          documentId: String(start + index),
+        }),
+      ),
+      meta: { pagination: { page, pageCount: Math.ceil(total / 100), total } },
+    };
+  });
+  expect(projects).toHaveLength(total);
+  expect(projects.at(-1)?.documentId).toBe("1006");
 });
 
 test("partial or duplicate CMS pages do not silently replace the archive", async () => {

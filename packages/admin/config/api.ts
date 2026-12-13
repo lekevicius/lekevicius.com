@@ -1,7 +1,7 @@
 export default {
   rest: {
-    defaultLimit: 20,
-    maxLimit: 1000,
+    // Unpaged REST requests return the entire collection.
+    defaultLimit: -1,
     withCount: true,
   },
 }

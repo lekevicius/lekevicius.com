@@ -62,6 +62,7 @@ async function createCollections() {
                   status: "published",
                   "sort[0]": "id:asc",
                   "pagination[page]": String(page),
+                  // Batch size only. collectPages continues until all records arrive.
                   "pagination[pageSize]": "100",
                 }).toString(),
               }),

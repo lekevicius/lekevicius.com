@@ -3,8 +3,6 @@ import { toText } from "hast-util-to-text";
 import type { ArticleEntry } from "../strapiTypes";
 import { blocksToRssHtml, mediaUrl } from "./blocksToRssHtml";
 
-export const FEED_ITEM_LIMIT = 30;
-
 export function feedItems(
   entries: ArticleEntry[],
   site: URL,
@@ -20,7 +18,6 @@ export function feedItems(
         Date.parse(b.data.createdAt) - Date.parse(a.data.createdAt) ||
         a.id.localeCompare(b.id),
     )
-    .slice(0, FEED_ITEM_LIMIT)
     .map(({ data }) => {
       const published = new Date(data.createdAt);
       const updated = new Date(data.updatedAt);
