@@ -1,0 +1,15 @@
+---
+import Page from "../../layouts/Page.astro";
+import {
+  Content,
+  frontmatter,
+} from "../../content/sliding-screens-pattern/index.md";
+---
+
+<Page title={frontmatter.title} sideLabel={frontmatter.date}>
+  <div class="rich-text-block prose">
+    <article class="rich-text-content">
+      <Content />
+    </article>
+  </div>
+</Page>

@@ -30,7 +30,7 @@ async function createCollections() {
     throw new Error("STRAPI_URL is required for production builds.");
   }
 
-  // Static pages and the journal can run without the CMS.
+  // Static pages can run without the CMS.
   const schemas = connection.url
     ? await generateStrapiSchema(connection).catch((error) => {
         if (import.meta.env.PROD) throw error;

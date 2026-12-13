@@ -1,4 +1,4 @@
-import { journal } from "../../lib/journal";
+import { frontmatter as slidingScreens } from "../../content/sliding-screens-pattern/index.md";
 import { OGImageRoute } from "astro-og-canvas";
 import siteData from "../../content/metadata.json";
 import type {
@@ -80,9 +80,11 @@ const addPage = (
 };
 
 addPage("index", siteData.title, siteData.description);
-addPage("journal", "Journal", "Notes and links from the old site, 2015–2018.");
-for (const post of journal)
-  addPage(`journal/${post.path}`, post.title, post.date);
+addPage(
+  "2015/sliding-screens-pattern",
+  slidingScreens.title,
+  slidingScreens.description,
+);
 
 const pageEntries = (await getContentCollection("pages")) as PageEntry[];
 const projectEntries = (await getContentCollection(

@@ -53,17 +53,19 @@ for (const [i, item] of json.items.entries()) {
   );
 }
 
-read("journal/index.html");
+assert(!existsSync("dist/journal"));
+assert(!existsSync("dist/og/journal"));
+const writing = read("writing/index.html");
+assert(!/href="\/(?:journal|feed[./])/.test(writing.split("<body").pop()!));
+assert(writing.includes('href="/2015/sliding-screens-pattern"'));
+const slidingScreens = read("2015/sliding-screens-pattern/index.html");
+for (const map of ["Snapchat Map", "Tinder Map"])
+  assert(slidingScreens.includes(map));
 assert(!existsSync("dist/drafts/index.html"));
 assert(!existsSync("dist/og/drafts.png"));
 assert(!existsSync("dist/gallery"));
 assert(!read("sitemap-0.xml").includes("/gallery/"));
 assert(!read("sitemap-0.xml").includes("/drafts/"));
-assert(
-  read("journal/2015/02/19/japan-design-trends/index.html").includes(
-    "Web Design in Japan",
-  ),
-);
 let count = 0;
 for (const page of new Bun.Glob("**/*.html").scanSync("dist")) {
   const html = read(page);
