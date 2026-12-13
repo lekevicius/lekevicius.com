@@ -64,6 +64,8 @@
   --text-color: oklch(26.8% 0.007 34.298);
   --surface-background-color: oklch(100% 0 0 / 0.4);
   --surface-text-color: oklch(26.8% 0.007 34.298);
+  --thumbnail-gloss: none;
+  --thumbnail-edge: inset 0 0 0 1px rgb(0 0 0 / 8%);
 
   --gradient-color-1: oklch(53.884% 0.17648 254.85);
   --gradient-color-2: oklch(71.53% 0.11818 228.092);
@@ -88,6 +90,12 @@
   --dark-text-color: oklch(96.8% 0.007 247.896);
   --dark-surface-background-color: oklch(0% 0 0 / 0.2);
   --dark-surface-text-color: oklch(96.8% 0.007 247.896);
+  --dark-thumbnail-gloss: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 20%),
+    transparent
+  );
+  --dark-thumbnail-edge: inset 0 0.5px 1px 0.5px rgb(255 255 255 / 33%);
 
   --dark-gradient-color-1: oklch(71.809% 0.11968 271.432);
   --dark-gradient-color-2: oklch(73.127% 0.11924 316.611);
@@ -115,6 +123,8 @@
     --text-color: var(--dark-text-color);
     --surface-background-color: var(--dark-surface-background-color);
     --surface-text-color: var(--dark-surface-text-color);
+    --thumbnail-gloss: var(--dark-thumbnail-gloss);
+    --thumbnail-edge: var(--dark-thumbnail-edge);
 
     --gradient-color-1: var(--dark-gradient-color-1);
     --gradient-color-2: var(--dark-gradient-color-2);
@@ -142,6 +152,8 @@
   --text-color: var(--dark-text-color);
   --surface-background-color: var(--dark-surface-background-color);
   --surface-text-color: var(--dark-surface-text-color);
+  --thumbnail-gloss: var(--dark-thumbnail-gloss);
+  --thumbnail-edge: var(--dark-thumbnail-edge);
 
   --gradient-color-1: var(--dark-gradient-color-1);
   --gradient-color-2: var(--dark-gradient-color-2);
@@ -632,6 +644,14 @@ button:focus-visible {
     0 0.5px 1px 0 rgba(255, 255, 255, 0.6) inset;
 }
 
+.link-grid-item-image::after,
+.media-thumbnail::after {
+  content: "";
+  @apply absolute inset-0 rounded-xl pointer-events-none;
+  background: var(--thumbnail-gloss);
+  box-shadow: var(--thumbnail-edge);
+}
+
 .link-grid {
   @apply flex flex-col md:grid grid-cols-subgrid col-span-10;
 
@@ -654,17 +674,6 @@ button:focus-visible {
 
   .link-grid-item-image img {
     @apply block w-full h-full object-cover rounded-xl;
-  }
-
-  .link-grid-item-image::after {
-    content: "";
-    @apply absolute inset-0 rounded-xl pointer-events-none;
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.2),
-      transparent
-    );
-    box-shadow: 0 0.5px 1px 0.5px rgba(255, 255, 255, 0.33) inset;
   }
 
   .link-grid-item-content {
@@ -742,17 +751,6 @@ button:focus-visible {
       img {
         @apply block w-full h-full object-cover rounded-xl;
       }
-    }
-
-    .media-thumbnail::after {
-      content: "";
-      @apply absolute inset-0 rounded-xl pointer-events-none;
-      background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.2),
-        transparent
-      );
-      box-shadow: 0 0.5px 1px 0.5px rgba(255, 255, 255, 0.33) inset;
     }
   }
 
