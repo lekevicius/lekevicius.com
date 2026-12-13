@@ -12,7 +12,10 @@ const lastEntry = nowContent.sort(
 
 const rawContent = markdownToHtml(lastEntry?.data.text ?? "");
 const unwrappedContent = rawContent.replace(/^<p>/, "").replace(/<\/p>$/, "");
-const updated = lastEntry?.data.updatedAt?.slice(0, 10);
+const updated = lastEntry?.data.updatedAt;
+const updatedDaysAgo = Math.floor(
+  (Date.now() - new Date(updated ?? 0).getTime()) / 86_400_000,
+);
 ---
 
 {lastEntry && (
@@ -44,7 +47,7 @@ const updated = lastEntry?.data.updatedAt?.slice(0, 10);
           </svg>
           <span class="now-location">{lastEntry.data.location}</span>
           <time class="now-updated" datetime={updated}>
-            {updated}
+            {updatedDaysAgo > 1 ? `${updatedDaysAgo} days ago` : "Today"}
           </time>
         </span>
       </p>
