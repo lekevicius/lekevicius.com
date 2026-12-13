@@ -23,6 +23,3 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
-
-# Local images for the gallery studies
-.gallery-art/

@@ -45,22 +45,6 @@ const ogS3Integration = publishImages
     })
   : undefined;
 
-// Keep design comparisons out of the site, feeds and production asset graph.
-/** @type {import("astro").AstroIntegration} */
-const galleryStudies = {
-  name: "gallery-studies",
-  hooks: {
-    "astro:config:setup"({ command, injectRoute }) {
-      if (command === "dev") {
-        injectRoute({
-          pattern: "/gallery/[topic]/[variant]",
-          entrypoint: "./src/gallery/Study.astro",
-        });
-      }
-    },
-  },
-};
-
 // https://astro.build/config
 export default defineConfig({
   site: siteUrl,
@@ -78,5 +62,5 @@ export default defineConfig({
       },
     ],
   },
-  integrations: [sitemap(), galleryStudies, ogS3Integration].filter(Boolean),
+  integrations: [sitemap(), ogS3Integration].filter(Boolean),
 });

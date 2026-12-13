@@ -1,0 +1,206 @@
+---
+import StrapiImage from "./StrapiImage.astro";
+import type { GalleryItem } from "../lib/gallery";
+import { markdownToHtml } from "../lib/markdown";
+
+interface Props {
+  item: GalleryItem;
+  topic: "people" | "media" | "gear";
+}
+const { item, topic } = Astro.props;
+const { image } = item;
+const shape =
+  topic === "people"
+    ? "portrait"
+    : topic === "media"
+      ? "cover"
+      : item.software
+        ? "app"
+        : "product";
+const Heading = topic === "gear" ? "h2" : "h3";
+const Link = item.href ? "a" : "div";
+
+// The Apple Store PNGs have different amounts of transparent canvas.
+// Frame the visible product in its original coordinates, preserving its ratio.
+const bounds: Record<string, number[]> = {
+  "gear-mini.png": [169, 184, 444, 410],
+  "gear-mac.png": [328, 413, 342, 206],
+  "gear-display.png": [240, 300, 520, 400],
+  "gear-tablet.png": [134, 135, 731, 838],
+  "gear-tp.png": [48, 319, 684, 143],
+  "gear-earbuds.png": [119, 127, 541, 594],
+};
+const frame = image && shape === "product" ? bounds[image.name] : undefined;
+const [x, y, w, h] = frame ?? [0, 0, image?.width ?? 1, image?.height ?? 1];
+const width = Math.min(image?.width || 512, shape === "product" ? 1024 : 320);
+const height =
+  image?.width && image.height
+    ? Math.round((image.height / image.width) * width)
+    : width;
+---
+
+<Link class:list={["block-link", "gallery-card", topic]} href={item.href}>
+  {image && (
+    <span
+      class:list={["art", shape]}
+      style={
+        frame && {
+          aspectRatio: w + "/" + h,
+          "--scale": (100 * (image.width ?? w)) / w + "%",
+          "--x": (-100 * x) / w + "%",
+          "--y": (-100 * y) / h + "%",
+        }
+      }
+    >
+      <StrapiImage
+        width={width}
+        height={height}
+        src={image.url}
+        alt=""
+        loading="lazy"
+      />
+    </span>
+  )}
+  <div class="copy">
+    <Heading>{item.title}</Heading>
+    {item.byline && <p class="byline">{item.byline}</p>}
+    {item.note && <div class="note" set:html={markdownToHtml(item.note)} />}
+  </div>
+</Link>
+
+<style>
+  .gallery-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+  }
+  .art {
+    flex: none;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    width: 4.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .cover {
+    width: 6.25rem;
+    aspect-ratio: 2/3;
+    border-radius: 0.3rem;
+    box-shadow:
+      0 1px 3px #0002,
+      0 5px 13px #0002;
+  }
+  .art :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .art:not(.product)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px #80808030;
+  }
+  .copy {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  h2,
+  h3 {
+    font-weight: 700;
+    font-size: 1.02rem;
+    line-height: 1.25;
+    text-wrap: pretty;
+  }
+  .byline {
+    opacity: 0.68;
+    font-size: 0.86rem;
+    line-height: 1.32;
+    margin-top: 0.23rem;
+  }
+  .note {
+    font-size: 0.96rem;
+    line-height: 1.42;
+    margin-top: 0.55rem;
+    text-wrap: pretty;
+  }
+  .people .note {
+    line-height: 1.5;
+  }
+  .media .note {
+    font-size: 1rem;
+  }
+  .note :global(em) {
+    font-style: italic;
+  }
+  .gear {
+    display: block;
+    padding: 1rem;
+    background: var(--surface-background-color);
+  }
+  .gear:hover {
+    background: color-mix(
+      in oklch,
+      var(--surface-background-color),
+      var(--text-color) 5%
+    );
+  }
+  .product {
+    width: 88%;
+    margin: 6% auto calc(6% + 1rem);
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  .product :global(img) {
+    width: var(--scale, 100%);
+    max-width: none;
+    position: relative;
+    height: auto;
+  }
+  .product[style] :global(img) {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+  }
+  .app {
+    width: 4.25rem;
+    margin: 0.5rem 0 1.25rem;
+    border-radius: 23%;
+    background: white;
+    box-shadow:
+      0 1px 2px #0002,
+      0 4px 10px #0001;
+  }
+  @supports (corner-shape: squircle) {
+    .app,
+    .app::after {
+      border-radius: 39%;
+      corner-shape: squircle;
+    }
+  }
+  .app :global(img) {
+    object-fit: contain;
+    padding: 12%;
+  }
+  .app :global(img[src*="raycast"]) {
+    padding: 0;
+  }
+  @media (max-width: 767px) {
+    .gallery-card {
+      padding: 0.75rem;
+    }
+    .portrait {
+      width: 4rem;
+    }
+    .cover {
+      width: 6rem;
+    }
+    .gear {
+      padding: 0.8rem;
+    }
+  }
+</style>

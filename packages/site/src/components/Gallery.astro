@@ -1,0 +1,101 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeading from "./PageHeading.astro";
+import GalleryCard from "./GalleryCard.astro";
+import { gallerySections } from "../lib/gallery";
+import { getStrapiMediaUrl, type PageData } from "../lib/strapiTypes";
+
+interface Props {
+  data: PageData;
+  topic: "people" | "media" | "gear";
+}
+const { data, topic } = Astro.props;
+const title = data.title ?? "";
+const description = data.description ?? undefined;
+const sections = gallerySections(data.content ?? []);
+---
+
+<Layout
+  title={title}
+  description={description}
+  image={getStrapiMediaUrl(data.cover?.url)}
+>
+  <PageHeading title={title} description={description} />
+  {topic === "gear" ? (
+    <ul class="masonry">
+      {sections
+        .flatMap((section) => section.items)
+        .map((item) => (
+          <li>
+            <GalleryCard item={item} topic={topic} />
+          </li>
+        ))}
+    </ul>
+  ) : (
+    sections.map((section) => (
+      <>
+        <hr />
+        <section class="side-title-section">
+          <div class="side-title-title">
+            <h2>{section.title}</h2>
+          </div>
+          <div class="side-title-content">
+            <ul class="directory">
+              {section.items.map((item) => (
+                <li>
+                  <GalleryCard item={item} topic={topic} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </>
+    ))
+  )}
+  <hr />
+</Layout>
+
+<style>
+  .directory {
+    display: grid;
+    grid-column: 1/-1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.625rem;
+  }
+  .masonry {
+    --lanes: 3;
+    --gap: 1rem;
+    grid-column: 1/-1;
+    margin-inline: var(--gap);
+    column-count: var(--lanes);
+    column-gap: var(--gap);
+  }
+  .masonry li {
+    break-inside: avoid;
+    margin-bottom: var(--gap);
+  }
+  @supports (display: grid-lanes) {
+    .masonry {
+      display: grid-lanes;
+      grid-template-columns: repeat(var(--lanes), minmax(0, 1fr));
+      gap: var(--gap);
+    }
+    .masonry li {
+      margin-bottom: 0;
+    }
+  }
+  @media (max-width: 767px) {
+    .directory {
+      grid-template-columns: 1fr;
+    }
+    .masonry {
+      --lanes: 2;
+      --gap: 0.6rem;
+    }
+  }
+  @media (max-width: 359px) {
+    .masonry {
+      --lanes: 1;
+    }
+  }
+</style>

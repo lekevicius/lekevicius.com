@@ -1,4 +1,5 @@
 ---
+import Gallery from "../components/Gallery.astro";
 import Page from "../layouts/Page.astro";
 import BlockListRenderer from "../components/blocks/BlockListRenderer.astro";
 import { formatDate } from "../lib/utils";
@@ -78,16 +79,23 @@ const getDateLabel = (): string | undefined => {
   }
 };
 const sideLabel = getDateLabel();
+const topic = page.collection === "pages" ? page.data.slug : null;
 ---
 
-<Page
-  title={page.data.title ?? ""}
-  description={page.data.description ?? undefined}
-  image={getStrapiMediaUrl(page.data.cover?.url)}
-  videoUrl={videoUrl ?? undefined}
-  sideLabel={sideLabel}
->
-  {page.data.content && (
-    <BlockListRenderer data={page.data.content as StrapiContentComponents} />
-  )}
-</Page>
+{page.collection === "pages" &&
+(topic === "people" || topic === "media" || topic === "gear") &&
+page.data.content?.some((block) => block.__component === "shared.slide") ? (
+  <Gallery data={page.data} topic={topic} />
+) : (
+  <Page
+    title={page.data.title ?? ""}
+    description={page.data.description ?? undefined}
+    image={getStrapiMediaUrl(page.data.cover?.url)}
+    videoUrl={videoUrl ?? undefined}
+    sideLabel={sideLabel}
+  >
+    {page.data.content && (
+      <BlockListRenderer data={page.data.content as StrapiContentComponents} />
+    )}
+  </Page>
+)}
