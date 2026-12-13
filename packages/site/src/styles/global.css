@@ -916,6 +916,7 @@ hr {
 
     h4 {
       @apply mb-3;
+      font-size: min(0.875rem, 3.5vw);
     }
   }
 
