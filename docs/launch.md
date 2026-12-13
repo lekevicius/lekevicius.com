@@ -56,7 +56,7 @@ One more lead is [Kūno kultūra on LRT](https://www.lrt.lt/radioteka/irasas/200
 
 Treat 1 January 2027 as a proposed date. No launch, deployment or email has been scheduled.
 
-1. Back up the current CMS database and media. Rehearse the Strapi upgrade on a copy. The local container passed a fresh SQLite health check. Production migrations, Postgres connectivity and remote media uploads still need a rehearsal. Keep Postgres 17 until its volume has a tested major-version migration.
+1. Strapi 5.66.0 is live on Node 24. The 13 December upgrade was rehearsed on an isolated restore of Postgres 17. All seven published collections and 126 media records matched the pre-deployment checksums. Keep the matching database dump, upload backup and former image available for recovery. Check a fresh upload and a scheduled publication before launch.
 2. Review all published entries labelled AI draft in Strapi. Match block order, alt text, captions and credits to the originals. Check slugs across projects, talks, videos and pages because they share a URL space. Use a read-only CMS token for site builds. Keep write credentials separate.
 3. Check dates before making links permanent. The page, RSS GUID and JSON ID use the UTC year of Strapi `createdAt`. The current model has no separate editorial date. Creating a post in January puts it under `/2027/`. Check every dated link before mailing. If backdating is important, introduce a stable editorial date before launch and preserve existing URLs.
 4. Use the [Cloudflare setup](cloudflare.md) for Git builds from `master` and a secret Strapi deploy hook. Git and Strapi publish builds were verified on 13 December. Test media replacement and unpublishing on the preview before launch. Record the previous working Worker version. Use `PUBLIC_ROBOTS=noindex, nofollow` for preview. Confirm the final hostname, indexability, canonical URLs, sitemap and share images on the public build.
@@ -77,7 +77,7 @@ The two feeds contain all published **articles** after fetching every Strapi pag
 | `/projects/infinite-loop/`                             | Permanent redirect to `/loop`                |
 | `/drafts`, `/gallery/people/1`                         | 404 on a production build                    |
 
-The site reads every Strapi page and checks the unique count against the reported total. The hosted CMS still defaults to 20 results per request until the admin service is updated. The preview returned all 39 project pages and 70 project images.
+The site reads every Strapi page and checks the unique count against the reported total. The upgraded CMS returned all 39 projects by default. An explicit second page of 20 returned the remaining 19. The preview returned all 39 project pages and 70 project images.
 
 The local production build verified 59 HTML files and three published articles in both feeds. Offline tests verify that all 40 articles from two pages reach the feeds and all 1,007 project records from eleven pages reach the site. A real feed-reader subscription and public-host cache refresh still need checking at cutover.
 
